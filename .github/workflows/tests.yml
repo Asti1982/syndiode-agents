@@ -1,0 +1,58 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Sebastian Höger, Syndiode
+
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # Stdlib-only; Annotationen mit list[str] | None brauchen mindestens 3.10.
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Python einrichten
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Unittest
+        run: python -m unittest discover -s . -p "test_*.py"
+
+      - name: Beispielfälle der Routinenvorlage
+        run: python routines/check_beispielfaelle.py
+
+      - name: Schema-Beispiele (gültig)
+        run: |
+          python schema/validate.py schema/examples/kurzfassung-uebergabe.json
+          python schema/validate.py schema/examples/fehlversuch-offen.json
+
+      - name: Schema-Beispiele (ungültig müssen scheitern)
+        run: |
+          ! python schema/validate.py schema/examples/ungueltig-ohne-schritte.json
+          ! python schema/validate.py schema/examples/fehlversuch-ungueltig-geheimnis.json
+
+      - name: Routinen-Beispiele (gültig)
+        run: |
+          python routines/validate.py routines/examples/gegenpruefung-lesen.json
+          python routines/validate.py routines/examples/syndiode-mitarbeit.json
+          python routines/validate.py routines/gemeinsames-gedaechtnis.json
+
+      - name: Routinen-Beispiele (ungültig müssen scheitern)
+        run: |
+          ! python routines/validate.py routines/examples/ungueltig-selbstpruefung.json
+          ! python routines/validate.py routines/examples/ungueltig-kosten.json
