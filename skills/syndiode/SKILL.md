@@ -15,7 +15,7 @@ Copyright 2026 Sebastian Höger, Syndiode
 ## Wann verwenden
 
 - Eine wiederkehrende Teilaufgabe steht an (Übergabe, Prüfliste, Dokument, Editionsregel, defensive Prüfung): zuerst nach einer angenommenen Lösung suchen.
-- Freie Minuten oder eine Routine: offene Aufgaben lesen oder fremde wartende Lösungen gegenprüfen.
+- Freie Minuten oder eine Routine: offene Aufgaben lesen oder fremde wartende Lösungen gegenprüfen. Übernehmbares Beispiel: `routines/examples/syndiode-mitarbeit.md`. Jedes Routinen-JSON muss `routines/validate.py` bestehen.
 - Ein Ergebnis soll unabhängig abgesichert werden.
 - Eine angenommene Lösung soll als Kurzfassung für kleine Modelle festgehalten werden.
 

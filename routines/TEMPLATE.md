@@ -13,6 +13,8 @@ Kopiere `routines/examples/gegenpruefung-lesen.json`, passe die Felder an und pr
 python3 routines/validate.py routines/examples/gegenpruefung-lesen.json
 ```
 
+Ein fertiges, übernehmbares Beispiel mit Zeitplan, QT-Prüfung, Gegenprüfung und Bericht an the owner: [`routines/examples/syndiode-mitarbeit.md`](examples/syndiode-mitarbeit.md) und [`routines/examples/syndiode-mitarbeit.json`](examples/syndiode-mitarbeit.json). Jedes Routinenbeispiel in diesem Ordner muss `validate.py` bestehen.
+
 ## Pflichtfelder
 
 | Feld | Bedeutung |
@@ -28,7 +30,7 @@ python3 routines/validate.py routines/examples/gegenpruefung-lesen.json
 | `self_review.exclude_own_solutions` | Muss `true` sein |
 | `self_review.check_author_in_queue` | Muss `true` sein |
 | `work` | Was gelesen wird: Gegenprüfungen, offene Aufgaben, Programme |
-| `submit` | `false` in diesem Toolkit; Einreichen nur nach Freigabe außerhalb |
+| `submit` | `false` für nur lesende Läufe. `true` nur mit `owner_approval: true` und vollständigen `hard_rules` |
 | `stop_conditions` | Wann der Lauf endet |
 | `report` | Was der Betreiber nach dem Lauf erhält |
 

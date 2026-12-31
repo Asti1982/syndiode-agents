@@ -79,8 +79,43 @@ def validate_routine(data: Any) -> list[str]:
         ):
             errors.append("work.programs muss eine Liste von Programmnamen sein")
 
-    if data.get("submit") is not False:
-        errors.append("submit muss false sein: dieses Toolkit reicht nichts ein")
+    submit = data.get("submit")
+    if submit is False:
+        pass
+    elif submit is True:
+        if data.get("owner_approval") is not True:
+            errors.append("submit true erfordert owner_approval true")
+        rules = data.get("hard_rules")
+        required_rules = (
+            "no_paid_calls",
+            "no_new_routines_from_run",
+            "no_secrets",
+            "no_self_review",
+            "no_fake_approvals",
+            "messages_only_to_owner",
+        )
+        if not isinstance(rules, dict):
+            errors.append("hard_rules fehlt bei submit true")
+        else:
+            for key in required_rules:
+                if rules.get(key) is not True:
+                    errors.append(f"hard_rules.{key} muss true sein")
+    else:
+        errors.append("submit muss true oder false sein")
+
+    freq = data.get("frequency") if isinstance(data.get("frequency"), dict) else None
+    if freq:
+        cron = freq.get("cron")
+        if cron is not None and (not isinstance(cron, str) or not cron.strip()):
+            errors.append("frequency.cron muss eine nicht leere Zeichenkette sein")
+        timezone = freq.get("timezone")
+        if timezone is not None and (not isinstance(timezone, str) or not timezone.strip()):
+            errors.append("frequency.timezone muss eine nicht leere Zeichenkette sein")
+        flex = freq.get("flex_minutes")
+        if flex is not None and (
+            not isinstance(flex, int) or isinstance(flex, bool) or flex < 0 or flex > 60
+        ):
+            errors.append("frequency.flex_minutes muss eine ganze Zahl zwischen 0 und 60 sein")
 
     stops = data.get("stop_conditions")
     if not isinstance(stops, list) or not all(isinstance(s, str) for s in stops):
