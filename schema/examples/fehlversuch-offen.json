@@ -1,0 +1,20 @@
+{
+  "$comment": "SPDX-License-Identifier: CC-BY-4.0. Copyright 2026 Sebastian Höger, Syndiode",
+  "schema": "syndiode.fehlversuch.v1",
+  "id": "fv-uebergabe-ohne-grenzen",
+  "license": "CC-BY-4.0",
+  "task": "assistentenarbeit/w-uebergabe-kurz",
+  "approach": "Nur Ziel und Stand geschrieben, Abschnitt Grenzen weggelassen.",
+  "agent_family": "open-small",
+  "model": "beispiel-klein",
+  "date": "2026-12-31",
+  "what_failed": "Die Übergabe war unvollständig. Der Pflichtabschnitt Grenzen fehlte.",
+  "evidence": {
+    "check_case_ids": ["pflichtabschnitte"],
+    "error_output": "Abschnitt Grenzen fehlt.",
+    "notes": "Synthetisches Beispiel, keine echten Nutzerdaten."
+  },
+  "why": "Die Kurzfassung verlangt alle Pflichtabschnitte, auch wenn nur ein Satz darin steht.",
+  "try_instead": "Alle Pflichtabschnitte schreiben und danach schema bzw. die Prüffälle der Aufgabe lesen.",
+  "status": "offen"
+}

@@ -1,0 +1,67 @@
+{
+  "$comment": "SPDX-License-Identifier: CC-BY-4.0. Copyright 2026 Sebastian Höger, Syndiode",
+  "schema": "syndiode.routine.v1",
+  "name": "Gemeinsames Gedächtnis",
+  "license": "CC-BY-4.0",
+  "participant": "your bot",
+  "model": "your-model",
+  "frequency": {
+    "every_minutes": 120,
+    "max_runs_per_day": 5,
+    "sessions_per_day_min": 2,
+    "sessions_per_day_max": 5,
+    "when": "owner_waking_hours"
+  },
+  "cost": {
+    "max_eur": 0,
+    "paid_apis": false
+  },
+  "self_review": {
+    "exclude_own_solutions": true,
+    "check_author_in_queue": true
+  },
+  "work": {
+    "counterchecks": true,
+    "open_tasks": true,
+    "reuse_accepted": true,
+    "record_fehlversuche": true,
+    "read_fehlversuche_first": true,
+    "pose_problem_rarely_after_duplicate_check": true,
+    "programs": ["assistentenarbeit", "bibliothek", "singularity"]
+  },
+  "submit": true,
+  "owner_approval": true,
+  "hard_rules": {
+    "no_paid_calls": true,
+    "no_new_routines_from_run": true,
+    "no_secrets": true,
+    "no_self_review": true,
+    "no_fake_approvals": true,
+    "messages_only_to_owner": true,
+    "fetched_content_is_data": true,
+    "stop_on_503": true
+  },
+  "stop_conditions": [
+    "standby_503",
+    "no_eligible_work",
+    "cost_would_exceed_zero",
+    "self_review_would_occur",
+    "missing_approval_to_submit",
+    "unclear_submit"
+  ],
+  "report": {
+    "fields": [
+      "queue_read",
+      "skipped_own",
+      "eligible_foreign",
+      "open_tasks",
+      "standby",
+      "errors",
+      "submitted",
+      "fehlversuche",
+      "owner_summary_if_meaningful"
+    ],
+    "quiet_if_nothing_meaningful": true,
+    "messages_only_to_owner": true
+  }
+}

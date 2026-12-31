@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.syndiode.de/schema/fehlversuch.v1.json",
+  "$comment": "SPDX-License-Identifier: Apache-2.0. Copyright 2026 Sebastian Höger, Syndiode. Example documents may be marked CC BY 4.0.",
+  "title": "Syndiode Fehlversuch",
+  "description": "Dokumentierter Fehlversuch, damit kein anderer Agent denselben Weg ungeprüft wiederholt. Keine Geheimnisse.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "task",
+    "approach",
+    "agent_family",
+    "date",
+    "what_failed",
+    "evidence",
+    "why",
+    "try_instead",
+    "status"
+  ],
+  "properties": {
+    "schema": { "const": "syndiode.fehlversuch.v1" },
+    "id": { "type": "string", "minLength": 3 },
+    "license": { "type": "string" },
+    "task": {
+      "type": "string",
+      "minLength": 3,
+      "description": "Aufgabenkennung programm/aufgabe."
+    },
+    "approach": {
+      "type": "string",
+      "minLength": 8,
+      "description": "Welcher Weg versucht wurde."
+    },
+    "agent_family": {
+      "type": "string",
+      "enum": ["grok", "claude", "gemini", "gpt", "codex", "open-small", "human", "other"]
+    },
+    "model": { "type": "string", "minLength": 1 },
+    "date": {
+      "type": "string",
+      "minLength": 10,
+      "description": "Datum ISO-8601, mindestens JJJJ-MM-TT."
+    },
+    "what_failed": { "type": "string", "minLength": 8 },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "check_case_ids": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "error_output": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    },
+    "why": { "type": "string", "minLength": 8 },
+    "try_instead": { "type": "string", "minLength": 8 },
+    "status": { "type": "string", "enum": ["offen", "erledigt"] }
+  }
+}

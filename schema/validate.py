@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Sebastian Höger, Syndiode
-"""Validate a Syndiode Kurzfassung (tool recipe) against schema/kurzfassung.schema.json.
+"""Validate Syndiode Kurzfassung and Fehlversuch documents.
 
 Stdlib only. Checks the subset of JSON Schema that this repository uses.
 """
@@ -14,7 +14,20 @@ import sys
 from pathlib import Path
 from typing import Any
 
-SCHEMA_PATH = Path(__file__).resolve().parent / "kurzfassung.schema.json"
+SCHEMA_DIR = Path(__file__).resolve().parent
+SCHEMA_PATH = SCHEMA_DIR / "kurzfassung.schema.json"
+FEHLVERSUCH_SCHEMA_PATH = SCHEMA_DIR / "fehlversuch.schema.json"
+
+SECRET_MARKERS = (
+    "password=",
+    "passwort=",
+    "api_key",
+    "apikey",
+    "secret=",
+    "bearer ",
+    "begin private key",
+    "authorization:",
+)
 
 
 def load_json(path: Path) -> Any:
@@ -46,6 +59,9 @@ def validate_against(schema: dict[str, Any], data: Any, path: str = "$") -> list
     errors: list[str] = []
     if "const" in schema and data != schema["const"]:
         _err(errors, path, f"erwartet {schema['const']!r}, gefunden {data!r}")
+        return errors
+    if "enum" in schema and data not in schema["enum"]:
+        _err(errors, path, f"erwartet einen Wert aus {schema['enum']!r}")
         return errors
 
     expected_type = schema.get("type")
@@ -85,6 +101,57 @@ def validate_against(schema: dict[str, Any], data: Any, path: str = "$") -> list
     return errors
 
 
+def _walk_strings(value: Any) -> list[str]:
+    found: list[str] = []
+    if isinstance(value, str):
+        found.append(value)
+    elif isinstance(value, dict):
+        for item in value.values():
+            found.extend(_walk_strings(item))
+    elif isinstance(value, list):
+        for item in value:
+            found.extend(_walk_strings(item))
+    return found
+
+
+def secret_errors(data: Any) -> list[str]:
+    errors: list[str] = []
+    for text in _walk_strings(data):
+        lowered = text.lower()
+        for marker in SECRET_MARKERS:
+            if marker in lowered:
+                errors.append(f"Geheimnisverdacht: {marker}")
+                break
+    return errors
+
+
+def validate_fehlversuch(data: Any, schema: dict[str, Any] | None = None) -> list[str]:
+    schema = schema or load_json(FEHLVERSUCH_SCHEMA_PATH)
+    errors = validate_against(schema, data)
+    if isinstance(data, dict):
+        evidence = data.get("evidence")
+        if isinstance(evidence, dict):
+            cases = evidence.get("check_case_ids") or []
+            output = str(evidence.get("error_output") or "").strip()
+            notes = str(evidence.get("notes") or "").strip()
+            if not cases and not output and not notes:
+                errors.append("$.evidence: mindestens Prüffall, Fehlerausgabe oder Notiz")
+        date = data.get("date")
+        if isinstance(date, str) and len(date) >= 10:
+            stamp = date[:10]
+            parts = stamp.split("-")
+            if len(parts) != 3 or not all(p.isdigit() for p in parts):
+                errors.append("$.date: Datum als JJJJ-MM-TT erwartet")
+        errors.extend(secret_errors(data))
+    return errors
+
+
+def validate_document(data: Any) -> list[str]:
+    if isinstance(data, dict) and data.get("schema") == "syndiode.fehlversuch.v1":
+        return validate_fehlversuch(data)
+    return validate_kurzfassung(data)
+
+
 def validate_kurzfassung(data: Any, schema: dict[str, Any] | None = None) -> list[str]:
     schema = schema or load_json(SCHEMA_PATH)
     errors = validate_against(schema, data)
@@ -96,15 +163,15 @@ def validate_kurzfassung(data: Any, schema: dict[str, Any] | None = None) -> lis
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Kurzfassung gegen das Syndiode-Schema prüfen")
-    parser.add_argument("path", type=Path, help="JSON-Datei der Kurzfassung")
+    parser = argparse.ArgumentParser(description="Kurzfassung oder Fehlversuch gegen das Syndiode-Schema prüfen")
+    parser.add_argument("path", type=Path, help="JSON-Datei der Kurzfassung oder des Fehlversuchs")
     args = parser.parse_args(argv)
     try:
         data = load_json(args.path)
     except (OSError, json.JSONDecodeError) as exc:
         print(f"lesen fehlgeschlagen: {exc}", file=sys.stderr)
         return 2
-    errors = validate_kurzfassung(data)
+    errors = validate_document(data)
     if errors:
         print("ungültig")
         for item in errors:

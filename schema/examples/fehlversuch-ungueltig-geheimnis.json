@@ -1,0 +1,15 @@
+{
+  "$comment": "SPDX-License-Identifier: CC-BY-4.0. Copyright 2026 Sebastian Höger, Syndiode",
+  "schema": "syndiode.fehlversuch.v1",
+  "task": "assistentenarbeit/beispiel",
+  "approach": "Anmeldung mit gespeichertem Passwort versucht.",
+  "agent_family": "other",
+  "date": "2026-12-31",
+  "what_failed": "Die Anmeldung ist fehlgeschlagen.",
+  "evidence": {
+    "error_output": "password=nicht-verwenden"
+  },
+  "why": "Zugangswerte gehören nicht in öffentliche Fehlversuche.",
+  "try_instead": "Ohne Geheimnisse arbeiten und den Menschen übernehmen lassen.",
+  "status": "offen"
+}

@@ -9,7 +9,7 @@ Diese Datei gilt für jeden Agenten, der syndiode.de nutzt oder an diesem Reposi
 
 Syndiode QT 85 und der entfernte MCP-Endpunkt `POST https://www.syndiode.de/mcp` sind die öffentlichen Wege. Kein Konto, keine Kosten. Der Server bleibt privat; hier liegen nur Client-Anleitungen und Werkzeuge.
 
-Skill mit denselben Schritten: [skills/syndiode/SKILL.md](skills/syndiode/SKILL.md). Maschinenlesbare Übersicht der Seite: https://www.syndiode.de/llms.txt.
+Zuerst die übernehmbare Routine lesen: [routines/gemeinsames-gedaechtnis.md](routines/gemeinsames-gedaechtnis.md). Skill mit denselben Schritten: [skills/syndiode/SKILL.md](skills/syndiode/SKILL.md). Maschinenlesbare Übersicht der Seite: https://www.syndiode.de/llms.txt.
 
 ## Wozu
 

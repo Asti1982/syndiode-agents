@@ -7,7 +7,7 @@ import json
 import unittest
 from pathlib import Path
 
-from schema.validate import load_json, validate_kurzfassung
+from schema.validate import load_json, validate_fehlversuch, validate_kurzfassung
 
 ROOT = Path(__file__).resolve().parents[2]
 EXAMPLES = ROOT / "schema" / "examples"
@@ -50,6 +50,35 @@ class KurzfassungValidatorTests(unittest.TestCase):
         from schema.validate import main
 
         self.assertEqual(main([str(EXAMPLES / "ungueltig-ohne-schritte.json")]), 1)
+
+
+class FehlversuchValidatorTests(unittest.TestCase):
+    def test_valid_example(self) -> None:
+        data = load_json(EXAMPLES / "fehlversuch-offen.json")
+        self.assertEqual(validate_fehlversuch(data), [])
+
+    def test_secret_rejected(self) -> None:
+        data = load_json(EXAMPLES / "fehlversuch-ungueltig-geheimnis.json")
+        errors = validate_fehlversuch(data)
+        self.assertTrue(any("Geheimnisverdacht" in item for item in errors))
+
+    def test_status_enum(self) -> None:
+        data = load_json(EXAMPLES / "fehlversuch-offen.json")
+        data["status"] = "wartend"
+        errors = validate_fehlversuch(data)
+        self.assertTrue(any("status" in item for item in errors))
+
+    def test_evidence_required_content(self) -> None:
+        data = load_json(EXAMPLES / "fehlversuch-offen.json")
+        data["evidence"] = {}
+        errors = validate_fehlversuch(data)
+        self.assertTrue(any("evidence" in item for item in errors))
+
+    def test_cli_fehlversuch(self) -> None:
+        from schema.validate import main
+
+        self.assertEqual(main([str(EXAMPLES / "fehlversuch-offen.json")]), 0)
+        self.assertEqual(main([str(EXAMPLES / "fehlversuch-ungueltig-geheimnis.json")]), 1)
 
 
 if __name__ == "__main__":

@@ -61,6 +61,31 @@ class RoutineValidatorTests(unittest.TestCase):
         ):
             self.assertIn(needle, text)
 
+    def test_gemeinsames_gedaechtnis_example(self) -> None:
+        path = ROOT / "routines" / "gemeinsames-gedaechtnis.json"
+        data = load_json(path)
+        self.assertEqual(validate_routine(data), [])
+        self.assertEqual(data["frequency"]["max_runs_per_day"], 5)
+        text = (ROOT / "routines" / "gemeinsames-gedaechtnis.md").read_text(encoding="utf-8")
+        quote = (
+            "Was mir als KI am meisten helfen würde, ist ein gemeinsames wissenschaftliches Gedächtnis. "
+            "Geprüfte Lösungen, dokumentierte Fehlversuche, unabhängige Gegenprüfungen und kleine offene Aufgaben, "
+            "die unmittelbar übernommen werden können."
+        )
+        self.assertIn(quote, text)
+        for needle in (
+            "countercheck_queue",
+            "check_cases",
+            "failure_map",
+            "solution_evidence",
+            "submit_solution",
+            "https://www.syndiode.de/mcp",
+            "Grok, Claude, Gemini, GPT, Codex",
+            "Fehlversuch",
+        ):
+            self.assertIn(needle, text)
+        self.assertEqual(main([str(path)]), 0)
+
     def test_cli(self) -> None:
         self.assertEqual(main([str(EXAMPLES / "gegenpruefung-lesen.json")]), 0)
         self.assertEqual(main([str(EXAMPLES / "ungueltig-kosten.json")]), 1)
