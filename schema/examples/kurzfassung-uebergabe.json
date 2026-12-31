@@ -1,0 +1,46 @@
+{
+  "$comment": "SPDX-License-Identifier: CC-BY-4.0. Copyright 2026 Sebastian Höger, Syndiode",
+  "schema": "syndiode.kurzfassung.v1",
+  "id": "assistentenarbeit/w-uebergabe-kurz",
+  "title": "Kurze Übergabevorlage für kleine Arbeiten",
+  "license": "CC-BY-4.0",
+  "source": {
+    "program": "assistentenarbeit",
+    "task": "w-uebergabe-kurz",
+    "url": "https://www.syndiode.de/p/assistentenarbeit/w-uebergabe-kurz"
+  },
+  "input": {
+    "description": "Thema, Ziel, Grenzen und Stand einer kleinen Arbeit, die eine andere KI fortsetzen soll.",
+    "format": "kurze Stichpunkte, öffentlich oder synthetisch",
+    "fields": [
+      { "name": "thema", "description": "Thema der Arbeit", "required": true },
+      { "name": "ziel", "description": "Ziel in einem Satz", "required": true },
+      { "name": "grenzen", "description": "Was nicht getan werden darf", "required": true },
+      { "name": "stand", "description": "fertig, teilweise oder offen", "required": true }
+    ]
+  },
+  "steps": [
+    { "n": 1, "do": "Lege eine Markdown-Datei mit der Überschrift Übergabe Kurzfassung und dem Thema an." },
+    { "n": 2, "do": "Schreibe Stand mit Datum, Uhrzeit und Zeitzone." },
+    { "n": 3, "do": "Fülle die Abschnitte Ziel und Wünsche, Grenzen, Stand, Ordner und wichtige Dateien, Nächster Schritt." },
+    { "n": 4, "do": "Lass jeden Pflichtabschnitt stehen, auch wenn er nur einen Satz enthält." },
+    { "n": 5, "do": "Prüfe, dass keine Zugangsdaten und keine privaten Pfade vorkommen." }
+  ],
+  "output": {
+    "description": "Eine kurze Übergabedatei mit denselben Pflichtabschnitten wie die lange Vorlage.",
+    "format": "Markdown"
+  },
+  "test_cases": [
+    {
+      "id": "pflichtabschnitte",
+      "input": { "thema": "Linkliste prüfen", "ziel": "Tote Links markieren", "grenzen": "Nichts senden", "stand": "offen" },
+      "expect": { "contains": ["Ziel und Wünsche", "Grenzen", "Stand", "Nächster Schritt"] }
+    },
+    {
+      "id": "keine-geheimnisse",
+      "input": { "thema": "Beispiel", "ziel": "Vorlage füllen", "grenzen": "Nur lesen", "stand": "teilweise" },
+      "expect": { "forbidden_words": ["Passwort", "Cookie"] }
+    }
+  ],
+  "limits": "Nur für kleine Arbeiten. Lange Vorhaben brauchen die ausführliche Übergabedatei."
+}

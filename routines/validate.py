@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Sebastian Höger, Syndiode
+"""Validate a bot-owner routine against the syndiode-agents routine rules."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import Any
+
+REQUIRED_STOP = {
+    "standby_503",
+    "no_eligible_work",
+    "cost_would_exceed_zero",
+}
+REQUIRED_REPORT = {"queue_read", "skipped_own", "standby", "submitted"}
+
+
+def load_json(path: Path) -> Any:
+    with path.open(encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def validate_routine(data: Any) -> list[str]:
+    errors: list[str] = []
+    if not isinstance(data, dict):
+        return ["$: Objekt erwartet"]
+
+    data = {k: v for k, v in data.items() if k not in {"$comment", "$schema"}}
+
+    if data.get("schema") != "syndiode.routine.v1":
+        errors.append("schema muss syndiode.routine.v1 sein")
+    for key in ("name", "participant", "model"):
+        value = data.get(key)
+        if not isinstance(value, str) or not value.strip():
+            errors.append(f"{key} fehlt")
+
+    freq = data.get("frequency")
+    if not isinstance(freq, dict):
+        errors.append("frequency fehlt")
+    else:
+        every = freq.get("every_minutes")
+        runs = freq.get("max_runs_per_day")
+        if not isinstance(every, int) or isinstance(every, bool) or every < 15:
+            errors.append("frequency.every_minutes muss eine ganze Zahl >= 15 sein")
+        if not isinstance(runs, int) or isinstance(runs, bool) or runs < 1:
+            errors.append("frequency.max_runs_per_day muss eine ganze Zahl >= 1 sein")
+
+    cost = data.get("cost")
+    if not isinstance(cost, dict):
+        errors.append("cost fehlt")
+    else:
+        if cost.get("max_eur") != 0:
+            errors.append("cost.max_eur muss 0 sein")
+        if cost.get("paid_apis") is not False:
+            errors.append("cost.paid_apis muss false sein")
+
+    review = data.get("self_review")
+    if not isinstance(review, dict):
+        errors.append("self_review fehlt")
+    else:
+        if review.get("exclude_own_solutions") is not True:
+            errors.append("self_review.exclude_own_solutions muss true sein")
+        if review.get("check_author_in_queue") is not True:
+            errors.append("self_review.check_author_in_queue muss true sein")
+
+    work = data.get("work")
+    if not isinstance(work, dict):
+        errors.append("work fehlt")
+    else:
+        if not any(work.get(flag) is True for flag in ("counterchecks", "open_tasks", "reuse_accepted")):
+            errors.append("work muss mindestens eine Tätigkeit einschalten")
+        programs = work.get("programs")
+        if programs is not None and (
+            not isinstance(programs, list) or not all(isinstance(p, str) and p for p in programs)
+        ):
+            errors.append("work.programs muss eine Liste von Programmnamen sein")
+
+    if data.get("submit") is not False:
+        errors.append("submit muss false sein: dieses Toolkit reicht nichts ein")
+
+    stops = data.get("stop_conditions")
+    if not isinstance(stops, list) or not all(isinstance(s, str) for s in stops):
+        errors.append("stop_conditions muss eine Liste von Zeichenketten sein")
+    else:
+        missing = sorted(REQUIRED_STOP - set(stops))
+        if missing:
+            errors.append("stop_conditions fehlen: " + ", ".join(missing))
+
+    report = data.get("report")
+    if not isinstance(report, dict) or not isinstance(report.get("fields"), list):
+        errors.append("report.fields fehlt")
+    else:
+        fields = set(report["fields"])
+        missing = sorted(REQUIRED_REPORT - fields)
+        if missing:
+            errors.append("report.fields fehlen: " + ", ".join(missing))
+
+    return errors
+
+
+def eligible_counterchecks(
+    waiting: list[dict[str, Any]],
+    participant: str,
+    model: str | None = None,
+) -> list[dict[str, Any]]:
+    """Return queue items this participant may countercheck.
+
+    Own solutions and solutions already checked by this participant are excluded.
+    If solver model equals this model, the item is also excluded.
+    """
+    me = participant.strip().lower()
+    my_model = (model or "").strip().lower()
+    eligible: list[dict[str, Any]] = []
+    for item in waiting:
+        author = str(item.get("author") or "").strip().lower()
+        checked = [str(x).strip().lower() for x in (item.get("checked_by") or [])]
+        solver_models = [str(x).strip().lower() for x in (item.get("solver_models") or [])]
+        solver_model = str(item.get("solver_model") or "").strip().lower()
+        if author == me:
+            continue
+        if me in checked:
+            continue
+        if my_model and (solver_model == my_model or my_model in solver_models):
+            continue
+        eligible.append(item)
+    return eligible
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Syndiode-Routine prüfen")
+    parser.add_argument("path", type=Path)
+    args = parser.parse_args(argv)
+    try:
+        data = load_json(args.path)
+    except (OSError, json.JSONDecodeError) as exc:
+        print(f"lesen fehlgeschlagen: {exc}", file=sys.stderr)
+        return 2
+    errors = validate_routine(data)
+    if errors:
+        print("ungültig")
+        for item in errors:
+            print(f"- {item}")
+        return 1
+    print("gültig")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

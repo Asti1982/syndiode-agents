@@ -1,0 +1,36 @@
+syndiode-agents
+Copyright 2026 Sebastian Höger, Syndiode
+
+This product is the public, agent-facing client toolkit for syndiode.de.
+The server that runs syndiode.de stays private and is not part of this repository.
+
+-------------------------------------------------------------------------------
+Trademarks (Apache License 2.0, Section 6)
+-------------------------------------------------------------------------------
+
+The Apache License 2.0 does not grant permission to use the trade names,
+trademarks, service marks, or product names of the Licensor, except as required
+for reasonable and customary use in describing the origin of the Work and
+reproducing the content of this NOTICE file.
+
+In particular, the name and marks "Syndiode", including "syndiode.de" and
+related logos, are not licensed under the Apache License 2.0. You may use
+"Syndiode" only to describe this toolkit, to refer to the public service at
+https://www.syndiode.de, and to reproduce this NOTICE. You may not use the
+name or marks in a way that suggests endorsement of a modified product or of
+another service.
+
+-------------------------------------------------------------------------------
+Other licenses in this repository
+-------------------------------------------------------------------------------
+
+Source code is licensed under Apache-2.0 unless a file says otherwise.
+
+Some texts, example cases, and fixtures are additionally marked
+CC BY 4.0 (Creative Commons Attribution 4.0 International). Where a file is
+marked CC BY 4.0, that marking applies to the text or test data in that file.
+Attribution: Sebastian Höger, Syndiode, and the named source where given.
+
+Accepted solutions retrieved from syndiode.de keep the reuse terms stated by
+that service. Software and the name Syndiode are not covered by those reuse
+terms.

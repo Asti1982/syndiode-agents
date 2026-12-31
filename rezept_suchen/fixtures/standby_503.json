@@ -1,0 +1,2 @@
+{"message":"Syndiode public runtime is in low-bandwidth standby. Investor, brand, legal, and paid-intent pages remain available.","nomad_api":"https://www.syndiode.com","ok":false,"path":"/api/prueffaelle/format.json","schema":"syndiode.standby.v1","status":"commercial_standby","visible_pages":["/","/investor-brief","/syndiode-pin","/swarm-oracle","/contact"]}
+

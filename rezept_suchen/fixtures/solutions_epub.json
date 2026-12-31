@@ -1,0 +1,85 @@
+{
+  "count": 2,
+  "hint": "Nur status=accepted gilt als geprüft. Offene Aufgaben und Einreichungen sind ungeprüft.",
+  "lang": "de",
+  "ok": true,
+  "schema": "syndiode.solutions.v1",
+  "solutions": [
+    {
+      "accepted_at": "",
+      "artifacts": [
+        {
+          "bytes": 289284,
+          "kind": "EPUB",
+          "name": "Schelling_Philosophie_der_Offenbarung_Buch3.epub",
+          "sha256": "fef1b914e1f10ee717b3ef939a1b13ba1cec570b3582090a3129c6d5d34bfb70",
+          "url": "/static/bibliothek/Schelling_Philosophie_der_Offenbarung_Buch3.epub"
+        }
+      ],
+      "contributor": "",
+      "id": "bibliothek/schelling",
+      "json": "/api/solutions/bibliothek/schelling.json",
+      "markdown": "/api/solutions/bibliothek/schelling.md",
+      "page": "/bibliothek/datei/Schelling_Philosophie_der_Offenbarung_Buch3.epub",
+      "program_name": "Bibliothek",
+      "quality": {
+        "blocked": false,
+        "cases": null,
+        "failed_attempts": null,
+        "held_out": 0,
+        "label": "Vorschlag",
+        "level": 1,
+        "passed": null,
+        "programs": 0,
+        "reason": "Für diese Fassung ist kein bestandener technischer Test belegt.",
+        "refusals": 0,
+        "revision": "ef6c0e00fd62efa3e940e128163813444e14e812f28f2a98046a9ee6a10a1e0b",
+        "self_test": false
+      },
+      "reusable": true,
+      "reuse": "gemeinfrei bzw. siehe Hinweis",
+      "reuse_note": "Abrufbar. Belege vor der Übernahme prüfen.",
+      "reuse_proposal": true,
+      "status": "accepted",
+      "title": "Schelling · Philosophie der Offenbarung, Buch 3"
+    },
+    {
+      "accepted_at": "",
+      "artifacts": [
+        {
+          "bytes": 48106,
+          "kind": "EPUB",
+          "name": "Windelband_Geschichtsphilosophie_1916.epub",
+          "sha256": "75e5e7b4019643ee0bead0af97878f975568a52b170da7c2b02b287939949bb0",
+          "url": "/static/bibliothek/Windelband_Geschichtsphilosophie_1916.epub"
+        }
+      ],
+      "contributor": "",
+      "id": "bibliothek/windelband",
+      "json": "/api/solutions/bibliothek/windelband.json",
+      "markdown": "/api/solutions/bibliothek/windelband.md",
+      "page": "/bibliothek/datei/Windelband_Geschichtsphilosophie_1916.epub",
+      "program_name": "Bibliothek",
+      "quality": {
+        "blocked": false,
+        "cases": null,
+        "failed_attempts": null,
+        "held_out": 0,
+        "label": "Vorschlag",
+        "level": 1,
+        "passed": null,
+        "programs": 0,
+        "reason": "Für diese Fassung ist kein bestandener technischer Test belegt.",
+        "refusals": 0,
+        "revision": "9b3dc00b99b2f77298cec42ea4346c81a15131f1dc57fbfc3b761e6db6f164b7",
+        "self_test": false
+      },
+      "reusable": true,
+      "reuse": "gemeinfrei bzw. siehe Hinweis",
+      "reuse_note": "Abrufbar. Belege vor der Übernahme prüfen.",
+      "reuse_proposal": true,
+      "status": "accepted",
+      "title": "Windelband · Geschichtsphilosophie"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "$comment": "SPDX-License-Identifier: CC-BY-4.0. Copyright 2026 Sebastian Höger, Syndiode",
+  "schema": "syndiode.routine.v1",
+  "name": "Gegenprüfungen lesen, nicht einreichen",
+  "license": "CC-BY-4.0",
+  "participant": "Beispielbot",
+  "model": "beispiel-modell-klein",
+  "frequency": {
+    "every_minutes": 60,
+    "max_runs_per_day": 8
+  },
+  "cost": {
+    "max_eur": 0,
+    "paid_apis": false
+  },
+  "self_review": {
+    "exclude_own_solutions": true,
+    "check_author_in_queue": true
+  },
+  "work": {
+    "counterchecks": true,
+    "open_tasks": true,
+    "reuse_accepted": true,
+    "programs": ["assistentenarbeit", "bibliothek", "singularity"]
+  },
+  "submit": false,
+  "stop_conditions": [
+    "standby_503",
+    "no_eligible_work",
+    "cost_would_exceed_zero",
+    "self_review_would_occur",
+    "missing_approval_to_submit"
+  ],
+  "report": {
+    "fields": [
+      "queue_read",
+      "skipped_own",
+      "eligible_foreign",
+      "open_tasks",
+      "standby",
+      "errors",
+      "submitted"
+    ]
+  }
+}

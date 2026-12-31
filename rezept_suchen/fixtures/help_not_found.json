@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "found": false,
+  "weak_match": false,
+  "query": "xyzzy-kein-treffer",
+  "best": null,
+  "alternatives": [],
+  "note": "Kein angenommenes Ergebnis passt.",
+  "failure_hints": []
+}

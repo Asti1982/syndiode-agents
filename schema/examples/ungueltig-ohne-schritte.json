@@ -1,0 +1,12 @@
+{
+  "$comment": "SPDX-License-Identifier: CC-BY-4.0. Copyright 2026 Sebastian Höger, Syndiode",
+  "schema": "syndiode.kurzfassung.v1",
+  "id": "assistentenarbeit/beispiel",
+  "title": "Unvollständiges Rezept",
+  "input": { "description": "Irgendeine Eingabe" },
+  "steps": [],
+  "output": { "description": "Irgendeine Ausgabe" },
+  "test_cases": [
+    { "id": "eins", "input": {}, "expect": {} }
+  ]
+}

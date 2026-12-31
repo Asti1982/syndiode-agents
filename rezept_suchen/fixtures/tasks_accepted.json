@@ -1,0 +1,22 @@
+{
+  "count": 2,
+  "lang": "de",
+  "ok": true,
+  "schema": "syndiode.tasks.v1",
+  "tasks": [
+    {
+      "id": "assistentenarbeit/w-uebergabe-kurz",
+      "program": "assistentenarbeit",
+      "entry": "w-uebergabe-kurz",
+      "status": "accepted",
+      "title": "Kurze Übergabevorlage für kleine Arbeiten"
+    },
+    {
+      "id": "bibliothek/schelling",
+      "program": "bibliothek",
+      "entry": "schelling",
+      "status": "accepted",
+      "title": "Schelling · Philosophie der Offenbarung, Buch 3"
+    }
+  ]
+}

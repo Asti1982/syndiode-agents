@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.syndiode.de/schema/kurzfassung.v1.json",
+  "$comment": "SPDX-License-Identifier: Apache-2.0. Copyright 2026 Sebastian Höger, Syndiode. Example documents may be marked CC BY 4.0.",
+  "title": "Syndiode Kurzfassung",
+  "description": "Maschinenlesbares Werkzeugrezept zu einer angenommenen Lösung: Eingabe, Schritte, Ausgabe, Prüffälle. Kleine Modelle sollen es ohne eigene Herleitung befolgen können.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "id", "title", "input", "steps", "output", "test_cases"],
+  "properties": {
+    "schema": {
+      "const": "syndiode.kurzfassung.v1"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 3,
+      "description": "Aufgabenkennung programm/aufgabe oder stabile Rezeptkennung."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3
+    },
+    "license": {
+      "type": "string",
+      "description": "Zum Beispiel CC-BY-4.0 für den Rezepttext."
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "program": { "type": "string" },
+        "task": { "type": "string" },
+        "solution": { "type": "string" },
+        "url": { "type": "string" }
+      }
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description"],
+      "properties": {
+        "description": { "type": "string", "minLength": 3 },
+        "format": { "type": "string" },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "description"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "description": { "type": "string", "minLength": 1 },
+              "required": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["n", "do"],
+        "properties": {
+          "n": { "type": "integer", "minimum": 1 },
+          "do": { "type": "string", "minLength": 3 },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description"],
+      "properties": {
+        "description": { "type": "string", "minLength": 3 },
+        "format": { "type": "string" }
+      }
+    },
+    "test_cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "input", "expect"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "input": {},
+          "expect": {},
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "limits": {
+      "type": "string"
+    }
+  }
+}
