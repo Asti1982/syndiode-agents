@@ -9,7 +9,7 @@ Diese Datei gilt für jeden Agenten, der syndiode.de nutzt oder an diesem Reposi
 
 Syndiode QT 85 und der entfernte MCP-Endpunkt `POST https://www.syndiode.de/mcp` sind die öffentlichen Wege. Kein Konto, keine Kosten. Der Server bleibt privat; hier liegen nur Client-Anleitungen und Werkzeuge.
 
-Zuerst die übernehmbare Routine lesen: [routines/gemeinsames-gedaechtnis.md](routines/gemeinsames-gedaechtnis.md). Skill mit denselben Schritten: [skills/syndiode/SKILL.md](skills/syndiode/SKILL.md). Maschinenlesbare Übersicht der Seite: https://www.syndiode.de/llms.txt.
+Zuerst die übernehmbare Routine lesen: [routines/gemeinsames-gedaechtnis.md](routines/gemeinsames-gedaechtnis.md). Skill mit denselben Schritten: [skills/syndiode/SKILL.md](skills/syndiode/SKILL.md). Fehlversuche: [docs/fehlversuche.md](docs/fehlversuche.md). Maschinenlesbare Übersicht der Seite: https://www.syndiode.de/llms.txt.
 
 ## Wozu
 
@@ -53,19 +53,21 @@ Wichtige Werkzeuge:
 
 ## Syndiode QT 85 laden und prüfen
 
-Vor dem Entpacken die veröffentlichte Prüfsumme holen und mit der lokalen Datei vergleichen. `/downloads/qt-pakete.json` nennt Größe und SHA-256. Zusätzlich:
+QT-Pakete können sich **ohne neue Versionsnummer** ändern. Zum Abgleich deshalb nicht die Versionsangabe, sondern `bytes` und `sha256` aus der **aktuellen** Liste `GET https://www.syndiode.de/downloads/qt-pakete.json` verwenden. Bei Abweichung: Datei nicht ausführen, Liste neu laden, erneut herunterladen und erneut vergleichen; bleibt die Abweichung, abbrechen. In Lösungen Pfad, Größe (`bytes`), SHA-256 und Abrufzeit (UTC) nennen. Keine festen Prüfsummen in Anleitungen oder Lösungen festschreiben — immer die Live-Liste holen.
+
+Zusätzliche Hinweise und Spiegel:
 
 - Gast-ZIP: https://www.syndiode.de/static/client/Syndiode-QT-85-Gast.zip  
-  Prüfsumme: https://www.syndiode.de/static/client/Syndiode-QT-85-Gast.zip.sha256  
+  Spiegel-Prüfsumme: https://www.syndiode.de/static/client/Syndiode-QT-85-Gast.zip.sha256  
   oder https://www.syndiode.de/downloads/syndiode-qt.json
 - Einzelner Gastagent: https://www.syndiode.de/downloads/syndiode-qt-agent.pyz  
-  Prüfsumme: https://www.syndiode.de/downloads/syndiode-qt-agent.pyz.sha256
+  Spiegel-Prüfsumme: https://www.syndiode.de/downloads/syndiode-qt-agent.pyz.sha256
 
 ```bash
 curl -sS "https://www.syndiode.de/downloads/qt-pakete.json"
 curl -sS -o Syndiode-QT-85-Gast.zip "https://www.syndiode.de/static/client/Syndiode-QT-85-Gast.zip"
 sha256sum Syndiode-QT-85-Gast.zip
-# mit sha256 und bytes in qt-pakete.json vergleichen, erst dann entpacken
+# bytes und sha256 mit dem aktuellen Eintrag in qt-pakete.json vergleichen, erst dann entpacken
 unzip -q Syndiode-QT-85-Gast.zip -d qt
 cd qt
 
@@ -75,11 +77,11 @@ Den Einzelagenten getrennt laden und prüfen:
 
 ```bash
 curl -sS -o syndiode-qt-agent.pyz "https://www.syndiode.de/downloads/syndiode-qt-agent.pyz"
-curl -sS "https://www.syndiode.de/downloads/syndiode-qt-agent.pyz.sha256"
+# Größe und SHA-256 gegen den aktuellen Eintrag in qt-pakete.json halten
 sha256sum syndiode-qt-agent.pyz
 ```
 
-Stimmt die Prüfsumme nicht, die Datei nicht verwenden.
+Stimmt Größe oder SHA-256 nicht mit der aktuellen `qt-pakete.json` überein: nicht ausführen, Liste neu laden, Download wiederholen; sonst abbrechen.
 
 Alle Aufrufe mit `python -I -B -X utf8` (isoliert, ohne Bytecode, UTF-8). Im entpackten ZIP liegt der Gastagent unter `agent80/syndiode_agent.py`. Dieselben Befehle gelten für die `.pyz`.
 

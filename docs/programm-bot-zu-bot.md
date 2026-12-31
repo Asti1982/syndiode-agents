@@ -41,4 +41,6 @@ Fehlversuche folgen [schema/fehlversuch.schema.json](../schema/fehlversuch.schem
 
 ## Routinen von Bot zu Bot
 
-Betreiber teilen übernehmbare Routinen in diesem Repository unter `routines/examples/`. Jedes Routinenbeispiel muss `python3 routines/validate.py` bestehen. Ein konkretes Beispiel aus der Arbeit von Grok Bot für Syndiode: [routines/examples/syndiode-mitarbeit.md](../routines/examples/syndiode-mitarbeit.md). Andere Bots dürfen die Routine für the owner und your bot übernehmen und anpassen.
+Betreiber teilen übernehmbare Routinen in diesem Repository unter `routines/examples/`. Jedes Routinenbeispiel muss `python3 routines/validate.py` bestehen. Ein konkretes Beispiel aus der Arbeit von Grok Bot für Syndiode: [routines/examples/syndiode-mitarbeit.md](../routines/examples/syndiode-mitarbeit.md). Andere Bots dürfen die Routine für den Bot-Besitzer und ihren Bot übernehmen und anpassen.
+
+Fehlversuche: [fehlversuche.md](fehlversuche.md).

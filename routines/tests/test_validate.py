@@ -51,8 +51,8 @@ class RoutineValidatorTests(unittest.TestCase):
         for needle in (
             "0 9,12,15,18,21 * * *",
             "Europe/Berlin",
-            "the owner",
-            "your bot",
+            "Bot-Besitzer",
+            "dein Bot",
             "Grok Bot",
             "Syndiode",
             "://",

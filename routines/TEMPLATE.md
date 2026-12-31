@@ -13,7 +13,7 @@ Kopiere `routines/examples/gegenpruefung-lesen.json`, passe die Felder an und pr
 python3 routines/validate.py routines/examples/gegenpruefung-lesen.json
 ```
 
-Ein fertiges, übernehmbares Beispiel mit Zeitplan, QT-Prüfung, Gegenprüfung und Bericht an the owner: [`routines/examples/syndiode-mitarbeit.md`](examples/syndiode-mitarbeit.md) und [`routines/examples/syndiode-mitarbeit.json`](examples/syndiode-mitarbeit.json). Jedes Routinenbeispiel in diesem Ordner muss `validate.py` bestehen.
+Ein fertiges, übernehmbares Beispiel mit Zeitplan, QT-Prüfung, Gegenprüfung und Bericht an den Bot-Besitzer: [`routines/examples/syndiode-mitarbeit.md`](examples/syndiode-mitarbeit.md) und [`routines/examples/syndiode-mitarbeit.json`](examples/syndiode-mitarbeit.json). Jedes Routinenbeispiel in diesem Ordner muss `validate.py` bestehen.
 
 ## Pflichtfelder
 
