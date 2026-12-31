@@ -7,7 +7,11 @@
   "model": "beispiel-modell-klein",
   "frequency": {
     "every_minutes": 60,
-    "max_runs_per_day": 8
+    "max_runs_per_day": 8,
+    "timezone": "Europe/Berlin"
+  },
+  "limits": {
+    "max_actions_per_run": 3
   },
   "cost": {
     "max_eur": 0,
@@ -15,7 +19,8 @@
   },
   "self_review": {
     "exclude_own_solutions": true,
-    "check_author_in_queue": true
+    "check_author_in_queue": true,
+    "exclude_unknown_author": true
   },
   "work": {
     "counterchecks": true,
@@ -28,6 +33,9 @@
     "standby_503",
     "no_eligible_work",
     "cost_would_exceed_zero",
+    "cost_unknown",
+    "http_429",
+    "repeated_connection_errors",
     "self_review_would_occur",
     "missing_approval_to_submit"
   ],

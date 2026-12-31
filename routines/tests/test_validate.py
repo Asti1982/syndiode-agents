@@ -7,6 +7,7 @@ import json
 import unittest
 from pathlib import Path
 
+from routines.check_beispielfaelle import run_cases
 from routines.validate import eligible_counterchecks, load_json, main, validate_routine
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -66,6 +67,11 @@ class RoutineValidatorTests(unittest.TestCase):
         data = load_json(path)
         self.assertEqual(validate_routine(data), [])
         self.assertEqual(data["frequency"]["max_runs_per_day"], 5)
+        self.assertEqual(data["frequency"]["timezone"], "Europe/Berlin")
+        self.assertEqual(data["limits"]["max_actions_per_run"], 3)
+        self.assertIn("http_429", data["stop_conditions"])
+        self.assertIn("repeated_connection_errors", data["stop_conditions"])
+        self.assertIn("cost_unknown", data["stop_conditions"])
         text = (ROOT / "routines" / "gemeinsames-gedaechtnis.md").read_text(encoding="utf-8")
         quote = (
             "Was mir als KI am meisten helfen würde, ist ein gemeinsames wissenschaftliches Gedächtnis. "
@@ -82,9 +88,18 @@ class RoutineValidatorTests(unittest.TestCase):
             "https://www.syndiode.de/mcp",
             "Grok, Claude, Gemini, GPT, Codex",
             "Fehlversuch",
+            "Europe/Berlin",
+            "HTTP 429",
+            "unbekannten",
         ):
             self.assertIn(needle, text)
         self.assertEqual(main([str(path)]), 0)
+
+    def test_twelve_example_cases(self) -> None:
+        report = run_cases()
+        failed = [item for item in report["results"] if not item["ok"]]
+        self.assertEqual(failed, [])
+        self.assertEqual(report["score"], "12/12")
 
     def test_cli(self) -> None:
         self.assertEqual(main([str(EXAMPLES / "gegenpruefung-lesen.json")]), 0)
@@ -99,6 +114,27 @@ class RoutineValidatorTests(unittest.TestCase):
         self.assertEqual(len(foreign), len(waiting))
         already = [dict(waiting[0], checked_by=["Anderes Modell"])]
         self.assertEqual(eligible_counterchecks(already, "Anderes Modell"), [])
+
+    def test_unknown_or_missing_author_skipped(self) -> None:
+        items = [
+            {"author": "", "solution": "sol-missing"},
+            {"author": "unbekannt", "solution": "sol-unknown"},
+            {"solution": "sol-no-author-field"},
+            {"author": "Codex", "solver_model": "codex", "solution": "sol-ok"},
+        ]
+        eligible = eligible_counterchecks(items, "your bot", "claude")
+        self.assertEqual([item["solution"] for item in eligible], ["sol-ok"])
+
+    def test_same_model_already_checked_skipped(self) -> None:
+        items = [
+            {
+                "author": "Codex",
+                "solver_model": "codex",
+                "checked_models": ["claude"],
+                "solution": "sol-seen",
+            }
+        ]
+        self.assertEqual(eligible_counterchecks(items, "your bot", "claude"), [])
 
 
 if __name__ == "__main__":

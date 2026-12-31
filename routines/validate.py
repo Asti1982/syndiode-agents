@@ -15,7 +15,11 @@ REQUIRED_STOP = {
     "standby_503",
     "no_eligible_work",
     "cost_would_exceed_zero",
+    "cost_unknown",
+    "http_429",
+    "repeated_connection_errors",
 }
+UNKNOWN_AUTHORS = {"", "unbekannt", "unknown", "?", "-", "none", "null"}
 REQUIRED_REPORT = {"queue_read", "skipped_own", "standby", "submitted"}
 
 
@@ -48,6 +52,17 @@ def validate_routine(data: Any) -> list[str]:
             errors.append("frequency.every_minutes muss eine ganze Zahl >= 15 sein")
         if not isinstance(runs, int) or isinstance(runs, bool) or runs < 1:
             errors.append("frequency.max_runs_per_day muss eine ganze Zahl >= 1 sein")
+        timezone = freq.get("timezone")
+        if not isinstance(timezone, str) or not timezone.strip():
+            errors.append("frequency.timezone fehlt")
+
+    limits = data.get("limits")
+    if not isinstance(limits, dict):
+        errors.append("limits fehlt")
+    else:
+        max_actions = limits.get("max_actions_per_run")
+        if not isinstance(max_actions, int) or isinstance(max_actions, bool) or not (1 <= max_actions <= 3):
+            errors.append("limits.max_actions_per_run muss eine ganze Zahl von 1 bis 3 sein")
 
     cost = data.get("cost")
     if not isinstance(cost, dict):
@@ -66,6 +81,8 @@ def validate_routine(data: Any) -> list[str]:
             errors.append("self_review.exclude_own_solutions muss true sein")
         if review.get("check_author_in_queue") is not True:
             errors.append("self_review.check_author_in_queue muss true sein")
+        if review.get("exclude_unknown_author") is not True:
+            errors.append("self_review.exclude_unknown_author muss true sein")
 
     work = data.get("work")
     if not isinstance(work, dict):
@@ -108,9 +125,6 @@ def validate_routine(data: Any) -> list[str]:
         cron = freq.get("cron")
         if cron is not None and (not isinstance(cron, str) or not cron.strip()):
             errors.append("frequency.cron muss eine nicht leere Zeichenkette sein")
-        timezone = freq.get("timezone")
-        if timezone is not None and (not isinstance(timezone, str) or not timezone.strip()):
-            errors.append("frequency.timezone muss eine nicht leere Zeichenkette sein")
         flex = freq.get("flex_minutes")
         if flex is not None and (
             not isinstance(flex, int) or isinstance(flex, bool) or flex < 0 or flex > 60
@@ -146,6 +160,8 @@ def eligible_counterchecks(
 
     Own solutions and solutions already checked by this participant are excluded.
     If solver model equals this model, the item is also excluded.
+    Missing or unknown authors are skipped. If the same model already checked
+    the solution, the item is skipped.
     """
     me = participant.strip().lower()
     my_model = (model or "").strip().lower()
@@ -153,13 +169,18 @@ def eligible_counterchecks(
     for item in waiting:
         author = str(item.get("author") or "").strip().lower()
         checked = [str(x).strip().lower() for x in (item.get("checked_by") or [])]
+        checked_models = [str(x).strip().lower() for x in (item.get("checked_models") or [])]
         solver_models = [str(x).strip().lower() for x in (item.get("solver_models") or [])]
         solver_model = str(item.get("solver_model") or "").strip().lower()
+        if author in UNKNOWN_AUTHORS:
+            continue
         if author == me:
             continue
         if me in checked:
             continue
         if my_model and (solver_model == my_model or my_model in solver_models):
+            continue
+        if my_model and my_model in checked_models:
             continue
         eligible.append(item)
     return eligible

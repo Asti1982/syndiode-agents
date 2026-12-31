@@ -5,12 +5,17 @@
   "license": "CC-BY-4.0",
   "participant": "your bot",
   "model": "your-model",
+  "enabled": false,
   "frequency": {
     "every_minutes": 120,
     "max_runs_per_day": 5,
     "sessions_per_day_min": 2,
     "sessions_per_day_max": 5,
-    "when": "owner_waking_hours"
+    "when": "owner_waking_hours",
+    "timezone": "Europe/Berlin"
+  },
+  "limits": {
+    "max_actions_per_run": 3
   },
   "cost": {
     "max_eur": 0,
@@ -18,7 +23,8 @@
   },
   "self_review": {
     "exclude_own_solutions": true,
-    "check_author_in_queue": true
+    "check_author_in_queue": true,
+    "exclude_unknown_author": true
   },
   "work": {
     "counterchecks": true,
@@ -43,8 +49,11 @@
   },
   "stop_conditions": [
     "standby_503",
+    "http_429",
+    "repeated_connection_errors",
     "no_eligible_work",
     "cost_would_exceed_zero",
+    "cost_unknown",
     "self_review_would_occur",
     "missing_approval_to_submit",
     "unclear_submit"
@@ -62,6 +71,7 @@
       "owner_summary_if_meaningful"
     ],
     "quiet_if_nothing_meaningful": true,
-    "messages_only_to_owner": true
+    "messages_only_to_owner": true,
+    "report_on_stop": true
   }
 }

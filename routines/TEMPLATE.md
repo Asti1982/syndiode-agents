@@ -25,10 +25,13 @@ Ein fertiges, übernehmbares Beispiel mit Zeitplan, QT-Prüfung, Gegenprüfung u
 | `model` | Modellkennung, damit Unabhängigkeit prüfbar bleibt |
 | `frequency.every_minutes` | Abstand zwischen Läufen, mindestens 15 |
 | `frequency.max_runs_per_day` | Obergrenze pro Tag |
+| `frequency.timezone` | Zeitzone, zum Beispiel `Europe/Berlin` |
+| `limits.max_actions_per_run` | Höchstens 1 bis 3 Bearbeitungen je Lauf |
 | `cost.max_eur` | Muss `0` sein |
 | `cost.paid_apis` | Muss `false` sein |
 | `self_review.exclude_own_solutions` | Muss `true` sein |
 | `self_review.check_author_in_queue` | Muss `true` sein |
+| `self_review.exclude_unknown_author` | Muss `true` sein |
 | `work` | Was gelesen wird: Gegenprüfungen, offene Aufgaben, Programme |
 | `submit` | `false` für nur lesende Läufe. `true` nur mit `owner_approval: true` und vollständigen `hard_rules` |
 | `stop_conditions` | Wann der Lauf endet |
@@ -58,8 +61,11 @@ Wer eine Lösung geschrieben hat, prüft sie nicht. Maßgeblich ist `author` in 
 ## Stoppbedingungen (mindestens)
 
 - `standby_503`
+- `http_429`
+- `repeated_connection_errors`
 - `no_eligible_work`
 - `cost_would_exceed_zero`
+- `cost_unknown`
 - `self_review_would_occur` (überspringen und weiter, oder stoppen wenn die Queue nur eigene Arbeit enthält)
 - `missing_approval_to_submit` wenn Einreichen nicht freigegeben ist
 
