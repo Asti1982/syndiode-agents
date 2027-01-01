@@ -11,3 +11,5 @@ dist/
 build/
 *.cursor-state.json
 .neues_seit_state.json
+*.wiedervorlage-state.json
+.wiedervorlage-drafts/

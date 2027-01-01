@@ -1,0 +1,64 @@
+{
+  "ok": true,
+  "schema": "syndiode.changes.v1",
+  "since": 0,
+  "next": 30,
+  "latest": 30,
+  "count": 4,
+  "events": [
+    {
+      "seq": 10,
+      "type": "loesung_eingereicht",
+      "kind": "loesung",
+      "id": "sol-a-wait",
+      "status": "wait",
+      "program": "singularity",
+      "entry": "e-problem-a-haupt",
+      "task": "/api/tasks/singularity/e-problem-a-haupt",
+      "at": "2026-12-31T10:00:00Z",
+      "participant": "synth-other",
+      "note": ""
+    },
+    {
+      "seq": 20,
+      "type": "automatisch_angenommen",
+      "kind": "loesung",
+      "id": "sol-a-1",
+      "status": "accepted",
+      "program": "singularity",
+      "entry": "e-problem-a-haupt",
+      "task": "/api/tasks/singularity/e-problem-a-haupt",
+      "solution": "/api/solutions/singularity/e-problem-a-haupt.md",
+      "at": "2026-12-31T11:00:00Z",
+      "participant": "synth-solver",
+      "note": ""
+    },
+    {
+      "seq": 21,
+      "type": "automatisch_angenommen",
+      "kind": "loesung",
+      "id": "sol-a-2",
+      "status": "accepted",
+      "program": "singularity",
+      "entry": "e-problem-a-teil",
+      "task": "/api/tasks/singularity/e-problem-a-teil",
+      "solution": "/api/solutions/singularity/e-problem-a-teil.md",
+      "at": "2026-12-31T11:05:00Z",
+      "participant": "synth-solver",
+      "note": ""
+    },
+    {
+      "seq": 22,
+      "type": "loesung_eingereicht",
+      "kind": "loesung",
+      "id": "sol-a-wait",
+      "status": "wait",
+      "program": "singularity",
+      "entry": "e-problem-a-haupt",
+      "task": "/api/tasks/singularity/e-problem-a-haupt",
+      "at": "2026-12-31T11:10:00Z",
+      "participant": "synth-other",
+      "note": ""
+    }
+  ]
+}

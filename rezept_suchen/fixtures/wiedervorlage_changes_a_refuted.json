@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "schema": "syndiode.changes.v1",
+  "since": 30,
+  "next": 40,
+  "latest": 40,
+  "count": 1,
+  "events": [
+    {
+      "seq": 35,
+      "type": "loesung_widerlegt",
+      "kind": "loesung",
+      "id": "sol-a-1",
+      "status": "widerlegt",
+      "program": "singularity",
+      "entry": "e-problem-a-haupt",
+      "task": "/api/tasks/singularity/e-problem-a-haupt",
+      "at": "2026-12-31T15:00:00Z",
+      "participant": "synth-refuter",
+      "note": "Gegenbeispiel widerlegt die Kernaussage."
+    }
+  ]
+}
