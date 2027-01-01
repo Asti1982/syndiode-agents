@@ -1,0 +1,41 @@
+{
+  "$comment": "SPDX-License-Identifier: CC-BY-4.0. Copyright 2026 Sebastian Höger, Syndiode",
+  "schema": "syndiode.edition.regeln.v1",
+  "id": "regeln-modernisierend-v1",
+  "title": "Modernisierende Lesetext-Richtlinie",
+  "description": "Tauscht ausgewählte historische Schreibweisen gegen heutige Normalformen und kapitalisiert die lateinische Sentenz. Zeigt, dass eine andere Richtlinie auf derselben Umschrift aufsetzen kann.",
+  "rules": [
+    {
+      "id": "capitalize_latin_sententia",
+      "action": "replace",
+      "match": "sapere aude!",
+      "replacement": "Sapere aude!",
+      "scope": "token",
+      "rationale_template": "Lateinische Sentenzen werden in der Lesefassung kapitalisiert."
+    },
+    {
+      "id": "modernize_muthes",
+      "action": "replace",
+      "match": "Muthes",
+      "replacement": "Mutes",
+      "scope": "token",
+      "rationale_template": "Historisches ‚Muthes‘ wird nach der modernisierenden Richtlinie zu ‚Mutes‘."
+    },
+    {
+      "id": "modernize_muth",
+      "action": "replace",
+      "match": "Muth",
+      "replacement": "Mut",
+      "scope": "token",
+      "rationale_template": "Historisches ‚Muth‘ wird nach der modernisierenden Richtlinie zu ‚Mut‘."
+    },
+    {
+      "id": "modernize_andern",
+      "action": "replace",
+      "match": "andern",
+      "replacement": "anderen",
+      "scope": "token",
+      "rationale_template": "Synkopiertes ‚andern‘ wird zu ‚anderen‘ modernisiert; die diplomatische Schicht bleibt unverändert."
+    }
+  ]
+}
