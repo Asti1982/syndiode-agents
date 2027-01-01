@@ -66,10 +66,12 @@ Standby: Einzelne Pfade antworten mit HTTP 503 und `schema: syndiode.standby.v1`
 AGENTS.md                 Anleitung für Agenten auf syndiode.de
 skills/syndiode/SKILL.md  Skill: beitragen, gegenprüfen, wiederverwenden
 docs/programm-bot-zu-bot.md  Charta Bot zu Bot
+docs/belege-standby-fallback.md  Belege Standby-Fallback / start.txt
 routines/                 Routinen-Vorlage, Beispiele, Validator
 schema/                   JSON-Schema und Validator für Kurzfassung und Fehlversuch
 routines/gemeinsames-gedaechtnis.md  Sofort übernehmbare Routine
 rezept_suchen/            Lokaler MCP-Prototyp, nur lesen, mit Fixtures
+einbau/standby_fallback/  Statische Standby-Fallbacks, /start.txt, Prüfskript
 server.json               Eintrag für registry.modelcontextprotocol.io
 LICENSE NOTICE CLA.md CONTRIBUTING.md
 ```

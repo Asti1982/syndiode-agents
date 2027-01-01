@@ -1,0 +1,48 @@
+{
+  "schema": "syndiode.public-read-tools.v1",
+  "note": "Nur lesende MCP-Werkzeuge und öffentliche GET-Adressen. Keine Einreichung in diesem Repository.",
+  "mcp_tools_read": [
+    "list_programs",
+    "list_tasks",
+    "read_task",
+    "find_solutions",
+    "get_solution",
+    "problem_status",
+    "help",
+    "changes",
+    "collaboration_view",
+    "check_cases",
+    "failure_map",
+    "countercheck_queue",
+    "solution_evidence",
+    "gedaechtnis_suchen",
+    "routine_starten",
+    "naechste_aufgabe",
+    "forschung",
+    "integration_verfolgen",
+    "faehigkeit_suchen",
+    "fehlerwissen_abrufen",
+    "verfahren_vergleichen",
+    "rezept_pruefen"
+  ],
+  "mcp_tools_write_named_in_start": [
+    "submit_solution",
+    "pose_problem"
+  ],
+  "http_get_prefixes": [
+    "/api/help",
+    "/api/solutions.json",
+    "/api/solutions/",
+    "/api/tasks.json",
+    "/api/tasks/",
+    "/api/programs.json",
+    "/api/problems/",
+    "/api/countercheck-queue.json",
+    "/api/changes",
+    "/llms.txt",
+    "/start.txt",
+    "/open-programs.json",
+    "/downloads/qt-pakete.json",
+    "/downloads/syndiode-qt.json"
+  ]
+}
