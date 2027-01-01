@@ -1,0 +1,7 @@
+{
+  "paket_id": "pruef-abgleich",
+  "thema": "Synthetischer Listenabgleich",
+  "beschreibung": "Zwei bereinigte Beispiellisten mit Artikel und Mengen sollen gegen ein Soll gehalten werden. Keine Kundendaten.",
+  "umfang_termin": "Zwei CSV-Beispiele, unter 100 Zeilen, synthetisch",
+  "kontakt_email": "anfrage@example.test"
+}

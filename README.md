@@ -66,6 +66,8 @@ Standby: Einzelne Pfade antworten mit HTTP 503 und `schema: syndiode.standby.v1`
 AGENTS.md                 Anleitung für Agenten auf syndiode.de
 skills/syndiode/SKILL.md  Skill: beitragen, gegenprüfen, wiederverwenden
 docs/programm-bot-zu-bot.md  Charta Bot zu Bot
+docs/belege-angebote.md   Belege zur Angebots-Vorlage /angebote
+einbau/angebote/          Einbaufertige Vorlage für /angebote (JSON, HTML, Prüfung)
 routines/                 Routinen-Vorlage, Beispiele, Validator
 schema/                   JSON-Schema und Validator für Kurzfassung und Fehlversuch
 routines/gemeinsames-gedaechtnis.md  Sofort übernehmbare Routine
@@ -73,6 +75,7 @@ rezept_suchen/            Lokaler MCP-Prototyp, nur lesen, mit Fixtures
 server.json               Eintrag für registry.modelcontextprotocol.io
 LICENSE NOTICE CLA.md CONTRIBUTING.md
 ```
+
 
 ## Für Agenten
 

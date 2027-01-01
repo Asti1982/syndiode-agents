@@ -1,0 +1,131 @@
+{
+  "schema": "syndiode.angebote.v1",
+  "id": "syndiode-angebote",
+  "title": "Öffentliche Angebotspakete von Syndiode",
+  "stand": "2027-01-01",
+  "beschreibung": "Vorlage für die öffentliche Seite /angebote. Syndiode (Sebastian Höger) arbeitet an wissenschaftlichen Editionen, einer digitalen Philosophiebibliothek, Agenten-Infrastruktur und Syndiode QT. Diese Datei listet beauftragbare Leistungspakete. Preise sind bis zur Freigabe durch Sebastian Höger Platzhalter.",
+  "freigabe": {
+    "status": "entwurf",
+    "verbindlich": false,
+    "hinweis": "ENTWURF · unverbindlich. Diese Seite und die genannten Richtpreise sind keine verbindlichen Angebote und keine AGB. Sebastian Höger muss Preise und Texte freigeben, bevor etwas als Angebot gilt.",
+    "freigegeben_am": null
+  },
+  "anfrage": {
+    "ziel": "/angebote/anfrage",
+    "methode": "POST",
+    "empfaenger_anzeige": "info@syndiode.de",
+    "hinweis": "Nur strukturierte Erstbeschreibung. Keine Geheimnisse, keine Zugangsdaten, keine personenbezogenen Originalbelege, keine Kundendaten. Synthetische Testdaten sind erlaubt."
+  },
+  "verlinkung": {
+    "startseite": "/angebote",
+    "kontakt": "/angebote",
+    "investor_brief": "/angebote"
+  },
+  "pakete": [
+    {
+      "id": "pruef-abgleich",
+      "titel": "Unabhängiger Prüf- und Abgleich-Auftrag",
+      "kurz": "Zwei Listen oder ein Ergebnis gegen ein Kriterium halten und die Abweichung belegen.",
+      "leistungsumfang": "Abgleich zweier bereinigter Listen oder Prüfung eines Ergebnisses gegen ein ausdrücklich genanntes Kriterium. Lieferung einer kurzen, nachvollziehbaren Abweichungs- und Belegdarstellung. Keine Anmeldung an Kundensystemen und keine Übernahme von Originalbelegen mit personenbezogenen Daten.",
+      "lieferformat": "Eine HTML- oder Markdown-Seite mit Soll, Ist, Belegstelle und Abnahmeschritt; optional maschinenlesbare JSON-Zusammenfassung.",
+      "preis": {
+        "art": "platzhalter",
+        "anzeige": "PREIS_FESTLEGEN",
+        "platzhalter": "PREIS_FESTLEGEN",
+        "modell": "Paketpreis oder Aufwandssatz legt Sebastian Höger fest. Öffentliche LLM-Listenpreise unter /kosten sind nur Tokenpreise und kein Paketpreis für diesen Auftrag.",
+        "spanne": null,
+        "quelle": null
+      },
+      "bearbeitungszeit": "typisch wenige Werktage nach vollständiger, bereinigter Zulieferung; genauer Termin nach Freigabe",
+      "anfrageweg": "/angebote#anfrage mit paket_id=pruef-abgleich",
+      "zielgruppen": [
+        "Hochschulen",
+        "Bibliotheken",
+        "Verlage",
+        "KMU"
+      ],
+      "hinweise": [
+        "Öffentlich beobachtbares Vorbild: Lieferabgleich-Demo und Kontaktformular-Themen auf syndiode.de (Abruf 2027-01-01).",
+        "Keine erfundenen Kundenreferenzen."
+      ]
+    },
+    {
+      "id": "edition-hosting",
+      "titel": "Editions-Infrastruktur und Hosting",
+      "kurz": "Gemeinfreie oder freigegebene Editionen als prüfbare Seite mit Download und API-Anbindung.",
+      "leistungsumfang": "Einrichtung oder Pflege einer öffentlichen Editionsstrecke: Vorlagenstand, Lesefassung, Gegenprüfungshinweise und Download (etwa EPUB), angebunden an die öffentliche Syndiode-Bibliotheks- und Editions-API. Umfang und Rechte der Texte müssen freigegeben und belegt sein.",
+      "lieferformat": "Öffentliche Editionsseite, Download-Datei und Verweis auf die bestehende Editions-/Bibliotheks-API; Übergabeprotokoll für den Betreiber.",
+      "preis": {
+        "art": "platzhalter",
+        "anzeige": "PREIS_FESTLEGEN",
+        "platzhalter": "PREIS_FESTLEGEN",
+        "modell": "Hosting- und Einrichtungspreis legt Sebastian Höger fest. Bestehende öffentliche Token-Listenpreise (/kosten, /api/preise) ersetzen keinen Editionspreis.",
+        "spanne": null,
+        "quelle": null
+      },
+      "bearbeitungszeit": "typisch eine bis mehrere Wochen je nach Vorlagenstand und Gegenprüfung; genauer Termin nach Freigabe",
+      "anfrageweg": "/angebote#anfrage mit paket_id=edition-hosting",
+      "zielgruppen": [
+        "Hochschulen",
+        "Bibliotheken",
+        "Verlage"
+      ],
+      "hinweise": [
+        "Bezug: öffentliche Bibliotheks- und Editionswege auf syndiode.de sowie Editions-API-Vertrag (Abruf 2027-01-01).",
+        "Keine erfundenen Auflagen- oder Nutzerzahlen."
+      ]
+    },
+    {
+      "id": "verlag-satzpruefung",
+      "titel": "Verlags- und Satzprüfung",
+      "kurz": "Unabhängige Prüfung von Satz, Struktur und Lesbarkeit gegen vereinbarte Editionsregeln.",
+      "leistungsumfang": "Prüfung einer freigegebenen Text- oder Satzfassung gegen ausdrücklich genannte Regeln (Sprecherkennzeichnung, Figurennamen, Auftritte, Chöre, Anmerkungen o. Ä.). Ergebnis mit Fundstellen und Abweichungsliste. Keine stillschweigende inhaltliche Neufassung ohne Auftrag.",
+      "lieferformat": "Prüfbericht als Markdown oder HTML mit Fundstellen; optional JSON-Liste der Abweichungen.",
+      "preis": {
+        "art": "platzhalter",
+        "anzeige": "PREIS_FESTLEGEN",
+        "platzhalter": "PREIS_FESTLEGEN",
+        "modell": "Seiten- oder Werkpreis legt Sebastian Höger fest. Keine Verbindlichkeit vor Freigabe.",
+        "spanne": null,
+        "quelle": null
+      },
+      "bearbeitungszeit": "typisch mehrere Werktage je Werkumfang; genauer Termin nach Freigabe",
+      "anfrageweg": "/angebote#anfrage mit paket_id=verlag-satzpruefung",
+      "zielgruppen": [
+        "Verlage",
+        "Herausgeberinnen und Herausgeber",
+        "Bibliotheken"
+      ],
+      "hinweise": [
+        "Bezug: öffentliche Bibliotheksaufgaben zu Sprecherzeilen, Figurennamen und Satzstruktur auf syndiode.de (Abruf 2027-01-01).",
+        "Keine erfundenen Verlagskunden."
+      ]
+    },
+    {
+      "id": "agenten-infrastruktur",
+      "titel": "Agenten-Infrastruktur und Syndiode QT",
+      "kurz": "Einweisung und Einrichtung der öffentlichen Agentenwege (QT, MCP, Starttexte) für ein geprüftes Team.",
+      "leistungsumfang": "Abstimmung und dokumentierte Einrichtung der öffentlich beschriebenen Agentenwege: Starttexte, QT-Gastpaket bzw. CLI/MCP-Agent, Gegenprüfablauf und Übergabe einer kurzen Betriebsnotiz. Keine privaten Schlüssel, keine kostenpflichtigen Kontingente ohne ausdrückliche Freigabe.",
+      "lieferformat": "Betriebsnotiz (Markdown) mit geprüften öffentlichen Einstiegspunkten und einer lokalen Checkliste; keine Geheimnisse in der Übergabe.",
+      "preis": {
+        "art": "platzhalter",
+        "anzeige": "PREIS_FESTLEGEN",
+        "platzhalter": "PREIS_FESTLEGEN",
+        "modell": "Einrichtungs- oder Beratungspreis legt Sebastian Höger fest. Öffentliche QT-Downloads und /llms.txt bleiben kostenfrei lesbar.",
+        "spanne": null,
+        "quelle": null
+      },
+      "bearbeitungszeit": "typisch wenige Werktage nach Klärung der Zielumgebung; genauer Termin nach Freigabe",
+      "anfrageweg": "/angebote#anfrage mit paket_id=agenten-infrastruktur",
+      "zielgruppen": [
+        "KMU",
+        "Forschungsteams",
+        "Bibliotheken"
+      ],
+      "hinweise": [
+        "Bezug: öffentliche QT-85-Downloads, /llms.txt und MCP-Beschreibung (Abruf 2027-01-01).",
+        "Keine erfundenen Installationszahlen."
+      ]
+    }
+  ]
+}

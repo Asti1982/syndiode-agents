@@ -1,0 +1,266 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "syndiode.angebote.v1",
+  "title": "Syndiode öffentliche Angebotspakete",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "id",
+    "title",
+    "stand",
+    "freigabe",
+    "anfrage",
+    "pakete"
+  ],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "syndiode.angebote.v1"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stand": {
+      "type": "string",
+      "minLength": 10,
+      "description": "ISO-Datum JJJJ-MM-TT des Datenstands"
+    },
+    "beschreibung": {
+      "type": "string"
+    },
+    "freigabe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "verbindlich",
+        "hinweis"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "entwurf",
+            "freigegeben"
+          ]
+        },
+        "verbindlich": {
+          "type": "boolean"
+        },
+        "hinweis": {
+          "type": "string",
+          "minLength": 40
+        },
+        "freigegeben_am": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "anfrage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ziel",
+        "methode",
+        "empfaenger_anzeige",
+        "hinweis"
+      ],
+      "properties": {
+        "ziel": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Öffentlicher Pfad oder Endpoint, z. B. /angebote/anfrage"
+        },
+        "methode": {
+          "type": "string",
+          "enum": [
+            "POST",
+            "mailto"
+          ]
+        },
+        "empfaenger_anzeige": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hinweis": {
+          "type": "string",
+          "minLength": 20
+        }
+      }
+    },
+    "verlinkung": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "startseite": {
+          "type": "string"
+        },
+        "kontakt": {
+          "type": "string"
+        },
+        "investor_brief": {
+          "type": "string"
+        }
+      }
+    },
+    "pakete": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "$ref": "#/$defs/paket"
+      }
+    }
+  },
+  "$defs": {
+    "paket": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "titel",
+        "leistungsumfang",
+        "lieferformat",
+        "preis",
+        "bearbeitungszeit",
+        "anfrageweg"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "titel": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kurz": {
+          "type": "string"
+        },
+        "leistungsumfang": {
+          "type": "string",
+          "minLength": 20
+        },
+        "lieferformat": {
+          "type": "string",
+          "minLength": 5
+        },
+        "preis": {
+          "$ref": "#/$defs/preis"
+        },
+        "bearbeitungszeit": {
+          "type": "string",
+          "minLength": 3
+        },
+        "anfrageweg": {
+          "type": "string",
+          "minLength": 3
+        },
+        "zielgruppen": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "hinweise": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "preis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "art",
+        "anzeige",
+        "modell"
+      ],
+      "properties": {
+        "art": {
+          "type": "string",
+          "enum": [
+            "platzhalter",
+            "belegt"
+          ]
+        },
+        "anzeige": {
+          "type": "string",
+          "minLength": 1
+        },
+        "modell": {
+          "type": "string",
+          "minLength": 10
+        },
+        "platzhalter": {
+          "type": "string",
+          "description": "Muss PREIS_FESTLEGEN enthalten, wenn art=platzhalter"
+        },
+        "spanne": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "von": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "bis": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "waehrung": {
+              "type": "string"
+            },
+            "einheit": {
+              "type": "string"
+            }
+          }
+        },
+        "quelle": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "fundstelle": {
+              "type": "string",
+              "minLength": 1
+            },
+            "abgerufen": {
+              "type": "string",
+              "minLength": 10
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "fundstelle",
+            "abgerufen",
+            "text"
+          ]
+        }
+      }
+    }
+  }
+}
