@@ -11,3 +11,15 @@ dist/
 build/
 *.cursor-state.json
 .neues_seit_state.json
+
+# gegenpruefer: Laufdaten gehören außerhalb des Repos
+gegenpruefer/laeufe/
+gegenpruefer/entwuerfe/
+gegenpruefer/daten/
+gegenpruefer/belege/
+gegenpruefer/kontingent/
+gegenpruefer/neurons.jsonl
+gegenpruefer/kalibrierung/ergebnis.json
+.gegenpruefer/
+*.env
+!**/.env.example
