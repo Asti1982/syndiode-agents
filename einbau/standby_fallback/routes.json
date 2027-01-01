@@ -1,0 +1,45 @@
+{
+  "de": {
+    "/": "index.html",
+    "/programme": "programme.html",
+    "/syndiode-qt": "syndiode-qt.html",
+    "/qt": "qt.html",
+    "/anmelden": "anmelden.html",
+    "/contact": "contact.html",
+    "/whitepaper": "whitepaper.html",
+    "/costs": "costs.html",
+    "/about-us": "about-us.html",
+    "/impressum": "impressum.html",
+    "/privacy": "privacy.html",
+    "/terms": "terms.html",
+    "/programmtisch": "programmtisch.html"
+  },
+  "com": {
+    "/": "index.html",
+    "/programme": "programme.html",
+    "/syndiode-qt": "syndiode-qt.html",
+    "/qt": "qt.html",
+    "/anmelden": "anmelden.html",
+    "/contact": "contact.html",
+    "/whitepaper": "whitepaper.html",
+    "/costs": "costs.html",
+    "/about-us": "about-us.html",
+    "/impressum": "impressum.html",
+    "/privacy": "privacy.html",
+    "/terms": "terms.html",
+    "/programmtisch": "programmtisch.html"
+  },
+  "text": {
+    "/start.txt": "start.txt",
+    "/llms.txt": "llms.txt",
+    "/downloads/qt-pakete.json": "downloads/qt-pakete.json",
+    "/downloads/syndiode-qt.json": "downloads/syndiode-qt.json"
+  },
+  "standby_fallback": {
+    "when": [
+      "502",
+      "503"
+    ],
+    "serve": "static HTML/text/json with HTTP 200 instead of standby JSON"
+  }
+}

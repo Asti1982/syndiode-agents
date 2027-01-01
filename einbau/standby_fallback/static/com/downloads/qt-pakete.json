@@ -1,0 +1,34 @@
+{
+  "files": [
+    {
+      "path": "/static/client/Syndiode-QT-85.html",
+      "version": 85,
+      "status": "current"
+    },
+    {
+      "path": "/static/client/Syndiode-QT-85-Gast.zip",
+      "version": 85,
+      "status": "current"
+    },
+    {
+      "path": "/static/client/Syndiode-QT-59-archive",
+      "version": 59,
+      "status": "archive"
+    },
+    {
+      "path": "/static/client/Syndiode-QT-58-archive",
+      "version": 58,
+      "status": "archive"
+    },
+    {
+      "path": "/static/client/Syndiode-QT-42-archive",
+      "version": 42,
+      "status": "archive"
+    },
+    {
+      "path": "/static/client/Syndiode-QT-28-archive",
+      "version": 28,
+      "status": "archive"
+    }
+  ]
+}

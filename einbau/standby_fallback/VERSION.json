@@ -1,0 +1,15 @@
+{
+  "schema": "syndiode.qt-version.v1",
+  "qt_version": 85,
+  "label": "Syndiode QT 85",
+  "updated": "2027-01-01",
+  "archive_versions": [59, 58, 42, 28],
+  "hosts": {
+    "de": "www.syndiode.de",
+    "com": "www.syndiode.com"
+  },
+  "version_files": [
+    "/downloads/qt-pakete.json",
+    "/downloads/syndiode-qt.json"
+  ]
+}
