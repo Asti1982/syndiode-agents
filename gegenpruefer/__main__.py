@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Sebastian Höger, Syndiode
-"""CLI: python3 -m gegenpruefer draft sol-<id>"""
+"""python -m gegenpruefer …"""
 
 from __future__ import annotations
 

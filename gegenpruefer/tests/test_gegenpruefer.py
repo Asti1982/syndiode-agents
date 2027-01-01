@@ -28,6 +28,7 @@ from gegenpruefer.core import (
     same_family_as_reviewer,
     validate,
 )
+from gegenpruefer.providers.base import UnknownCostError
 from gegenpruefer.tests.helpers import (
     FixtureHttp,
     evidence,
@@ -115,7 +116,7 @@ class QuotaTests(unittest.TestCase):
                 "CLOUDFLARE_API_TOKEN": SECRET_TOKEN,
             }
             with mock.patch.dict(os.environ, env, clear=False):
-                with self.assertRaises(QuotaStop):
+                with self.assertRaises(UnknownCostError):
                     call_model(
                         "qwen",
                         "prompt",

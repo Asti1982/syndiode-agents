@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Sebastian Höger, Syndiode
-"""Kernlogik: Familien, Kontingent, Prompt, Validierung, Modellaufruf (nur Entwurf)."""
+"""Kernlogik: Familien, Kontingent, Prompt, Validierung, Multi-Provider-Aufruf."""
 
 from __future__ import annotations
 
@@ -20,23 +20,37 @@ from gegenpruefer.config import (
     FAMILY_MARKERS,
     FREE_ALLOWLIST,
     MAX_TOKENS,
-    NEURON_BUDGET,
+    PROVIDER_BUDGETS,
+    SECRET_ENV_KEYS,
     SYSTEM,
     UNKNOWN_AUTHOR_TOKENS,
     USER_AGENT,
     build_reviewers,
+    paths_for,
 )
+from gegenpruefer.providers.base import (
+    ChatResult,
+    PaidModelError,
+    ProviderError,
+    Transport,
+    UnknownCostError,
+)
+from gegenpruefer.providers.registry import build_providers, provider_order_from_env
 
 HttpGet = Callable[[str], tuple[int, bytes]]
 ModelCaller = Callable[[str, str, str], dict[str, Any]]
 
 
 class QuotaStop(Exception):
-    """Neuron-Kontingent erreicht oder Verbrauch unbekannt."""
+    """Kontingent erreicht oder Verbrauch unbekannt."""
 
 
 class ReuseError(Exception):
     """Gespeicherter Lauf fehlt oder Prompt-Hash weicht ab."""
+
+
+class FamilyPolicyError(Exception):
+    """Verletzung der Modellfamilien-Regel (Selbstprüfung / zwei Zustimmungen)."""
 
 
 def now() -> str:
@@ -46,13 +60,13 @@ def now() -> str:
 def redact_secrets(text: str) -> str:
     """Entfernt bekannte Zugangsdaten aus Texten für Logs/Ausgaben."""
     out = text
-    for key in ("CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID"):
+    for key in SECRET_ENV_KEYS:
         val = os.environ.get(key)
         if val:
             out = out.replace(val, f"[{key}_REDACTED]")
     out = re.sub(
         r"(Authorization:\s*Bearer\s+)\S+",
-        r"\1[CLOUDFLARE_API_TOKEN_REDACTED]",
+        r"\1[API_KEY_REDACTED]",
         out,
         flags=re.I,
     )
@@ -113,6 +127,25 @@ def same_family_as_reviewer(
     return fam is not None and fam == cfg["family"]
 
 
+def assert_reviewers_distinct_families(
+    reviewer_ids: list[str],
+    reviewers: dict[str, dict] | None = None,
+) -> None:
+    """Zwei Zustimmungen müssen aus verschiedenen Modellfamilien stammen."""
+    cfg = reviewers or build_reviewers()
+    families: list[str] = []
+    for rid in reviewer_ids:
+        if rid not in cfg:
+            raise FamilyPolicyError(f"unbekannter Prüfer: {rid}")
+        fam = cfg[rid]["family"]
+        if fam in families:
+            raise FamilyPolicyError(
+                f"zwei Prüfer derselben Modellfamilie '{fam}' sind unzulässig "
+                f"(Zustimmungen müssen aus verschiedenen Familien stammen)"
+            )
+        families.append(fam)
+
+
 def default_http_get(path: str, retries: int = 3) -> tuple[int, bytes]:
     url = path if path.startswith("http") else BASE + path
     for i in range(retries):
@@ -145,14 +178,24 @@ def get_json(path: str, http_get: HttpGet | None = None) -> Any:
     return json.loads(body)
 
 
-def neurons_today(ledger: Path) -> float:
-    """Summe der heutigen Neurons. Bricht bei unlesbarem Ledger oder fehlendem Verbrauch ab."""
+def ledger_file(ledger_root: Path, provider: str) -> Path:
+    """Pfad zum Anbieter-Ledger. ledger_root darf Datei (alt) oder Ordner sein."""
+    if ledger_root.suffix == ".jsonl":
+        # Abwärtskompatibel: einzelne Datei = Cloudflare
+        if provider == "cloudflare":
+            return ledger_root
+        return ledger_root.parent / f"{provider}.jsonl"
+    return ledger_root / f"{provider}.jsonl"
+
+
+def units_today(ledger: Path) -> float:
+    """Summe der heutigen Verbrauchseinheiten. Bricht bei unlesbarem Ledger ab."""
     if not ledger.exists():
         return 0.0
     try:
         text = ledger.read_text(encoding="utf-8")
     except OSError as exc:
-        raise QuotaStop(f"Neuron-Ledger unlesbar: {exc}") from exc
+        raise QuotaStop(f"Kontingent-Ledger unlesbar ({ledger.name}): {exc}") from exc
 
     day = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
     tot = 0.0
@@ -162,20 +205,264 @@ def neurons_today(ledger: Path) -> float:
         try:
             entry = json.loads(line)
         except json.JSONDecodeError as exc:
-            raise QuotaStop(f"Neuron-Ledger Zeile {lineno} ungültig: {exc}") from exc
+            raise QuotaStop(
+                f"Kontingent-Ledger {ledger.name} Zeile {lineno} ungültig: {exc}"
+            ) from exc
         if entry.get("utc_day") != day:
             continue
-        if "neurons" not in entry or entry.get("neurons") is None:
+        units = entry.get("units", entry.get("neurons"))
+        if units is None:
             raise QuotaStop(
-                f"Neuron-Verbrauch unbekannt/fehlend in Ledger-Zeile {lineno}"
+                f"Verbrauch unbekannt/fehlend in {ledger.name} Zeile {lineno}"
             )
         try:
-            tot += float(entry["neurons"])
+            tot += float(units)
         except (TypeError, ValueError) as exc:
             raise QuotaStop(
-                f"Neuron-Verbrauch unlesbar in Ledger-Zeile {lineno}: {exc}"
+                f"Verbrauch unlesbar in {ledger.name} Zeile {lineno}: {exc}"
             ) from exc
     return tot
+
+
+def neurons_today(ledger: Path) -> float:
+    """Alias für Cloudflare-Neurons (Abwärtskompatibilität)."""
+    return units_today(ledger)
+
+
+def append_ledger(
+    ledger: Path,
+    *,
+    provider: str,
+    tag: str,
+    reviewer: str,
+    model: str,
+    http: int,
+    units: float,
+    usage: dict[str, Any],
+    reason: str | None = None,
+) -> None:
+    ledger.parent.mkdir(parents=True, exist_ok=True)
+    record = {
+        "at": now(),
+        "utc_day": datetime.datetime.now(datetime.timezone.utc).date().isoformat(),
+        "provider": provider,
+        "tag": tag,
+        "reviewer": reviewer,
+        "model": model,
+        "http": http,
+        "units": units,
+        "neurons": units if provider == "cloudflare" else None,
+        "prompt_tokens": usage.get("prompt_tokens"),
+        "completion_tokens": usage.get("completion_tokens"),
+        "total_tokens": usage.get("total_tokens"),
+    }
+    if reason:
+        record["reason"] = reason
+    with ledger.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(record, ensure_ascii=False) + "\n")
+
+
+def _compat_transport(
+    transport: Callable[..., tuple[int, bytes]] | None,
+) -> Transport | None:
+    """Passt 3-Argument-Transport (alt) an 4-Argument-Transport an."""
+    if transport is None:
+        return None
+
+    def wrapped(
+        url: str, payload: bytes, headers: dict[str, str], timeout: float
+    ) -> tuple[int, bytes]:
+        try:
+            return transport(url, payload, headers, timeout)  # type: ignore[misc]
+        except TypeError:
+            return transport(url, payload, headers)  # type: ignore[misc]
+
+    return wrapped
+
+
+def call_with_fallback(
+    reviewer: str,
+    user_content: str,
+    tag: str,
+    *,
+    ledger_root: Path,
+    reviewers: dict[str, dict] | None = None,
+    provider_order: list[str] | None = None,
+    providers: dict[str, Any] | None = None,
+    transport: Callable[..., tuple[int, bytes]] | None = None,
+    timeout: float = 120.0,
+) -> dict[str, Any]:
+    """Ruft Anbieter in Reihenfolge auf; Fallback bei 429/5xx/Kontingent/Timeout."""
+    cfg = (reviewers or build_reviewers())[reviewer]
+    order = provider_order or provider_order_from_env()
+    prov_map = providers or build_providers(order)
+    xport = _compat_transport(transport)
+    messages = [
+        {"role": "system", "content": SYSTEM},
+        {"role": "user", "content": user_content},
+    ]
+    attempts: list[dict[str, Any]] = []
+    last_fatal: Exception | None = None
+
+    for pname in order:
+        pcfg = cfg.get("providers") or {}
+        if pname not in pcfg:
+            attempts.append(
+                {
+                    "provider": pname,
+                    "skipped": "kein Modell für diesen Prüfer",
+                }
+            )
+            continue
+        model = pcfg[pname]["model"]
+        extra = pcfg[pname].get("extra") or {}
+        provider = prov_map.get(pname)
+        if provider is None:
+            attempts.append({"provider": pname, "skipped": "Anbieter unbekannt"})
+            continue
+
+        # Hartes Sperren vor dem Aufruf (kostenpflichtig / unbekannt)
+        try:
+            provider.assert_model_allowed(model)
+        except (PaidModelError, UnknownCostError) as exc:
+            attempts.append(
+                {
+                    "provider": pname,
+                    "model": model,
+                    "reason": exc.reason,
+                    "error": str(exc),
+                }
+            )
+            raise
+
+        if not provider.configured():
+            attempts.append(
+                {
+                    "provider": pname,
+                    "model": model,
+                    "skipped": "Zugangsdaten fehlen",
+                }
+            )
+            continue
+
+        ledger = ledger_file(ledger_root, pname)
+        budget = PROVIDER_BUDGETS.get(pname, 0.0)
+        try:
+            used = units_today(ledger)
+        except QuotaStop as exc:
+            attempts.append(
+                {
+                    "provider": pname,
+                    "model": model,
+                    "reason": "quota_ledger",
+                    "error": str(exc),
+                }
+            )
+            raise
+        if used >= budget:
+            attempts.append(
+                {
+                    "provider": pname,
+                    "model": model,
+                    "reason": "quota",
+                    "error": f"Kontingent erschöpft ({used:.0f}/{budget:.0f})",
+                }
+            )
+            continue
+
+        try:
+            result: ChatResult = provider.chat(
+                model,
+                messages,
+                max_tokens=MAX_TOKENS,
+                temperature=0.2,
+                extra=extra,
+                transport=xport,
+                timeout=timeout,
+            )
+        except (PaidModelError, UnknownCostError) as exc:
+            attempts.append(
+                {
+                    "provider": pname,
+                    "model": model,
+                    "reason": exc.reason,
+                    "error": str(exc),
+                    "status": exc.status,
+                }
+            )
+            raise
+        except ProviderError as exc:
+            attempts.append(
+                {
+                    "provider": pname,
+                    "model": model,
+                    "reason": exc.reason,
+                    "error": str(exc),
+                    "status": exc.status,
+                }
+            )
+            if not exc.retryable:
+                last_fatal = exc
+                break
+            continue
+        except Exception as exc:  # noqa: BLE001 — Fallback bei unerwarteten Fehlern
+            attempts.append(
+                {
+                    "provider": pname,
+                    "model": model,
+                    "reason": "error",
+                    "error": str(exc),
+                }
+            )
+            continue
+
+        append_ledger(
+            ledger,
+            provider=pname,
+            tag=tag,
+            reviewer=reviewer,
+            model=model,
+            http=result.http,
+            units=result.quota_units,
+            usage=result.usage,
+        )
+        attempts.append(
+            {
+                "provider": pname,
+                "model": model,
+                "reason": "ok",
+                "status": result.http,
+                "units": result.quota_units,
+            }
+        )
+        return {
+            "http": result.http,
+            "seconds": result.seconds,
+            "content": result.content,
+            "finish_reason": result.finish_reason,
+            "reported_model": result.reported_model,
+            "usage": {
+                **result.usage,
+                "neurons": result.quota_units if pname == "cloudflare" else None,
+                "units": result.quota_units,
+                "provider": pname,
+            },
+            "errors": result.errors,
+            "reasoning_chars": result.reasoning_chars,
+            "provider": pname,
+            "model": model,
+            "attempts": attempts,
+        }
+
+    if last_fatal is not None:
+        raise QuotaStop(redact_secrets(str(last_fatal))) from last_fatal
+
+    summary = "; ".join(
+        f"{a.get('provider')}:{a.get('reason') or a.get('skipped')}" for a in attempts
+    ) or "keine Anbieter"
+    raise QuotaStop(
+        redact_secrets(f"alle Anbieter fehlgeschlagen oder übersprungen ({summary})")
+    )
 
 
 def call_model(
@@ -187,112 +474,23 @@ def call_model(
     reviewers: dict[str, dict] | None = None,
     transport: Callable[..., tuple[int, bytes]] | None = None,
 ) -> dict[str, Any]:
-    """Ruft ein kostenloses Cloudflare-Workers-AI-Modell auf und schreibt ins Ledger."""
-    cfg = (reviewers or build_reviewers())[reviewer]
-    model = cfg["model"]
-    if model not in FREE_ALLOWLIST:
-        raise RuntimeError("Modell nicht in der Freiliste: " + model)
-    acct = os.environ.get("CLOUDFLARE_ACCOUNT_ID")
-    tok = os.environ.get("CLOUDFLARE_API_TOKEN")
-    if not acct or not tok:
-        raise RuntimeError(
-            "CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_TOKEN fehlen in der Umgebung"
-        )
-    used = neurons_today(ledger)
-    if used >= NEURON_BUDGET:
-        raise QuotaStop(f"Neuron-Sicherheitsgrenze erreicht ({used:.0f})")
+    """Abwärtskompatibler Einstieg: Multi-Provider mit Fallback.
 
-    body = {
-        "messages": [
-            {"role": "system", "content": SYSTEM},
-            {"role": "user", "content": user_content},
-        ],
-        "max_tokens": MAX_TOKENS,
-        "temperature": 0.2,
-    }
-    body.update(cfg["extra"])
-    url = f"https://api.cloudflare.com/client/v4/accounts/{acct}/ai/run/{model}"
-    payload = json.dumps(body).encode()
-    headers = {
-        "Authorization": "Bearer " + tok,
-        "Content-Type": "application/json",
-    }
-    t0 = time.time()
-    if transport is not None:
-        status, raw = transport(url, payload, headers)
-    else:
-        req = urllib.request.Request(url, data=payload, headers=headers, method="POST")
-        try:
-            with urllib.request.urlopen(req, timeout=600) as r:
-                status, raw = r.status, r.read()
-        except urllib.error.HTTPError as e:
-            status, raw = e.code, e.read()
-        except Exception as e:
-            status, raw = 0, str(e).encode()
-    secs = round(time.time() - t0, 1)
-
-    try:
-        data = json.loads(raw)
-    except Exception:
-        data = {"raw": raw.decode("utf-8", "replace")[:2000]}
-    res = data.get("result") or {}
-    usage = res.get("usage") or {}
-    neurons = usage.get("neurons")
-
-    if neurons is None:
-        raise QuotaStop(
-            f"Neuron-Verbrauch fehlt in der API-Antwort für {model} (HTTP {status})"
-        )
-    try:
-        neurons_value = float(neurons)
-    except (TypeError, ValueError) as exc:
-        raise QuotaStop(
-            f"Neuron-Verbrauch unlesbar in der API-Antwort für {model}: {exc}"
-        ) from exc
-
-    ledger.parent.mkdir(parents=True, exist_ok=True)
-    with ledger.open("a", encoding="utf-8") as f:
-        f.write(
-            json.dumps(
-                {
-                    "at": now(),
-                    "utc_day": datetime.datetime.now(datetime.timezone.utc)
-                    .date()
-                    .isoformat(),
-                    "tag": tag,
-                    "reviewer": reviewer,
-                    "model": model,
-                    "http": status,
-                    "neurons": neurons_value,
-                    "prompt_tokens": usage.get("prompt_tokens"),
-                    "completion_tokens": usage.get("completion_tokens"),
-                },
-                ensure_ascii=False,
-            )
-            + "\n"
-        )
-
-    if status == 429:
-        raise QuotaStop(f"HTTP 429 bei {model}")
-    errs = json.dumps(data.get("errors") or [], ensure_ascii=False)
-    if status != 200 and re.search(r"quota|neuron|limit|capacity", errs, re.I):
-        raise QuotaStop(f"HTTP {status} bei {model}: {errs[:300]}")
-
-    choice = (res.get("choices") or [{}])[0]
-    msg = choice.get("message") or {}
-    content = msg.get("content")
-    if content is None and isinstance(res.get("response"), str):
-        content = res["response"]
-    return {
-        "http": status,
-        "seconds": secs,
-        "content": content,
-        "finish_reason": choice.get("finish_reason"),
-        "reported_model": res.get("model"),
-        "usage": usage,
-        "errors": data.get("errors") or [],
-        "reasoning_chars": len(msg.get("reasoning") or ""),
-    }
+    ``ledger`` ist die Cloudflare-Ledger-Datei oder der Ledger-Ordner.
+    """
+    root = ledger.parent if ledger.suffix == ".jsonl" else ledger
+    # Wenn die übergebene Datei neurons.jsonl (alt) heißt, als cloudflare nutzen
+    if ledger.name == "neurons.jsonl":
+        # Legacy-Einzeldatei weiterhin beschreiben
+        root = ledger
+    return call_with_fallback(
+        reviewer,
+        user_content,
+        tag,
+        ledger_root=root,
+        reviewers=reviewers,
+        transport=transport,
+    )
 
 
 def parse_json_answer(content: Any) -> tuple[Any, str | None]:
@@ -398,9 +596,13 @@ def already_reviewed(
     cfg = (reviewers or build_reviewers())[reviewer]
     keys = {
         cfg["name"].lower(),
-        cfg["model"].lower(),
-        cfg["model"].split("/")[-1].lower(),
+        str(cfg.get("model") or "").lower(),
+        str(cfg.get("model") or "").split("/")[-1].lower(),
+        cfg["family"].lower(),
     }
+    for pcfg in (cfg.get("providers") or {}).values():
+        keys.add(str(pcfg.get("model") or "").lower())
+        keys.add(str(pcfg.get("model") or "").split("/")[-1].lower())
     seen: list[str] = []
     if entry:
         seen += [str(x).lower() for x in entry.get("checked_by") or []]
@@ -408,15 +610,17 @@ def already_reviewed(
         seen += [str(r.get("model", "")).lower() for r in entry.get("reviewers") or []]
     for c in ev.get("counterchecks") or []:
         seen.append(str(c.get("by", "")).lower())
+        seen.append(str(c.get("model", "")).lower())
     for s in task.get("submissions") or []:
         if s.get("kind") == "pruefung":
             seen.append(str(s.get("contributor", "")).lower())
             seen.append(str((s.get("cost") or {}).get("model", "")).lower())
-    return any(k in seen for k in keys)
+    return any(k and k in seen for k in keys)
 
 
 def draft_text(reviewer: str, obj: dict, reviewers: dict[str, dict] | None = None) -> str:
     cfg = (reviewers or build_reviewers())[reviewer]
+    model = cfg.get("model") or next(iter((cfg.get("providers") or {}).values()))["model"]
     lines = [f"Urteil des Modells: {obj['verdict']}", "", "Begründung:", obj["reasons"].strip()]
     cc = as_list(obj.get("concrete_checks"))
     if cc:
@@ -426,9 +630,9 @@ def draft_text(reviewer: str, obj: dict, reviewers: dict[str, dict] | None = Non
         lines += ["", "Verbesserungsvorschläge:"] + [f"- {c.strip()}" for c in imp]
     lines += [
         "",
-        f"Automatisch erzeugter Entwurfs-Gegenprüfungstext durch {cfg['model']} "
-        f"über Cloudflare Workers AI, betrieben von {cfg['name'].split('betrieben von ')[-1].rstrip(')')}, "
-        "kostenlos. Nicht eingereicht.",
+        f"Automatisch erzeugter Entwurfs-Gegenprüfungstext durch {model} "
+        f"({cfg['family']}), betrieben von {cfg['name'].split('betrieben von ')[-1].rstrip(')')}, "
+        "kostenlos über Multi-Provider-Fallback. Nicht eingereicht.",
     ]
     return "\n".join(lines)
 
@@ -456,35 +660,80 @@ def run_reviewer(
     ledger: Path,
     reviewers: dict[str, dict] | None = None,
     model_caller: ModelCaller | None = None,
+    provider_order: list[str] | None = None,
+    transport: Callable[..., tuple[int, bytes]] | None = None,
 ) -> dict[str, Any]:
     if model_caller is not None:
         response = model_caller(reviewer, prompt, tag)
     else:
-        response = call_model(
-            reviewer, prompt, tag, ledger=ledger, reviewers=reviewers
+        response = call_with_fallback(
+            reviewer,
+            prompt,
+            tag,
+            ledger_root=ledger,
+            reviewers=reviewers,
+            provider_order=provider_order,
+            transport=transport,
         )
     obj, note = parse_json_answer(response.get("content"))
     problems = validate(obj) if obj is not None else ["kein gültiges JSON"]
     if response.get("finish_reason") == "length":
         problems.append("Antwort abgeschnitten (finish_reason=length)")
-    expected_model = (reviewers or build_reviewers())[reviewer]["model"]
+    expected_model = response.get("model") or (reviewers or build_reviewers())[reviewer][
+        "model"
+    ]
     if response.get("reported_model") and response["reported_model"] != expected_model:
-        problems.append(f"anderes Modell zurückgemeldet: {response['reported_model']}")
+        # OpenRouter/Groq melden oft kanonische IDs — nur warnen wenn Familie abweicht
+        if detect_family(response["reported_model"]) != detect_family(expected_model):
+            problems.append(
+                f"anderes Modell zurückgemeldet: {response['reported_model']}"
+            )
     rec = {
         "reviewer": reviewer,
         "model": expected_model,
+        "provider": response.get("provider"),
         "at": now(),
         "response": response,
         "parsed": obj,
         "parse_note": note,
         "problems": problems,
         "prompt_sha256": prompt_sha256(prompt),
+        "attempts": response.get("attempts") or [],
     }
     outdir.mkdir(parents=True, exist_ok=True)
     prev = outdir / f"{tag}.{reviewer}.json"
     if prev.exists():
         arch = outdir / "archiv"
         arch.mkdir(exist_ok=True)
-        prev.replace(arch / f"{tag}.{reviewer}.{datetime.datetime.now().strftime('%H%M%S')}.json")
+        prev.replace(
+            arch / f"{tag}.{reviewer}.{datetime.datetime.now().strftime('%H%M%S')}.json"
+        )
     prev.write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
     return rec
+
+
+# Re-export für Tests
+__all__ = [
+    "FREE_ALLOWLIST",
+    "FamilyPolicyError",
+    "QuotaStop",
+    "ReuseError",
+    "already_reviewed",
+    "assert_reviewers_distinct_families",
+    "author_model_family",
+    "build_prompt",
+    "call_model",
+    "call_with_fallback",
+    "detect_family",
+    "draft_text",
+    "get_json",
+    "load_saved_review",
+    "neurons_today",
+    "paths_for",
+    "prompt_sha256",
+    "redact_secrets",
+    "run_reviewer",
+    "same_family_as_reviewer",
+    "units_today",
+    "validate",
+]

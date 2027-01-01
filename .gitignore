@@ -17,6 +17,7 @@ gegenpruefer/laeufe/
 gegenpruefer/entwuerfe/
 gegenpruefer/daten/
 gegenpruefer/belege/
+gegenpruefer/kontingent/
 gegenpruefer/neurons.jsonl
 gegenpruefer/kalibrierung/ergebnis.json
 .gegenpruefer/
