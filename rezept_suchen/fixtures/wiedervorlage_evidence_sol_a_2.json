@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "author": "synth-solver",
+  "solution_text": "Kernaussage A2: Das Hauptproblem braucht den Zwischenschritt Y.\n\nFassung A2 mit Prüfnachweis.",
+  "evidence": {
+    "verfahren": "deklarativ",
+    "bestanden": 1,
+    "gesamt": 1,
+    "deterministic": true
+  }
+}

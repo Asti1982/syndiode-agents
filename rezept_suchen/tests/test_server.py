@@ -18,7 +18,10 @@ class McpServerTests(unittest.TestCase):
         self.assertEqual(init["result"]["serverInfo"]["name"], "syndiode-agents-rezept-suchen")
         listed = handle_rpc({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
         names = [t["name"] for t in listed["result"]["tools"]]
-        self.assertEqual(names, ["rezept_suchen", "neues_seit"])
+        self.assertEqual(
+            names,
+            ["rezept_suchen", "neues_seit", "wiedervorlage", "teilproblem_entwurf"],
+        )
 
     def test_rezept_suchen_tool(self) -> None:
         query = "Übergabevorlage"

@@ -12,6 +12,7 @@ from rezept_suchen import __version__
 from rezept_suchen.client import SyndiodeClient
 from rezept_suchen.neues_seit import neues_seit
 from rezept_suchen.rezept import rezept_suchen
+from rezept_suchen.wiedervorlage import teilproblem_ablegen, wiedervorlage
 
 PROTOCOL_VERSION = "2025-03-26"
 
@@ -46,6 +47,51 @@ TOOLS = [
                     "description": "Letzter Cursor aus einem früheren Aufruf, oder leer für den ersten Lauf.",
                 }
             },
+        },
+    },
+    {
+        "name": "wiedervorlage",
+        "description": (
+            "Liefert seit dem letzten quittierten Besuch neu angenommene Lösungen zu den "
+            "eigenen Problemen/Teilproblemen (über gespeicherte Belege) sowie "
+            "Widerlegungshinweise. Nur lesen gegen die öffentliche API; Zustand lokal."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "agent_id": {"type": "string", "description": "Lokale Agentenkennung."},
+                "state_path": {
+                    "type": "string",
+                    "description": "Pfad zur lokalen Zustandsdatei dieses Agenten.",
+                },
+                "quittieren": {
+                    "type": "boolean",
+                    "description": "Wenn true, Quittung nach dieser Lieferung speichern.",
+                },
+            },
+            "required": ["agent_id", "state_path"],
+        },
+    },
+    {
+        "name": "teilproblem_entwurf",
+        "description": (
+            "Legt ein ungelöstes Teilproblem nur als lokalen Entwurf ab (kein POST). "
+            "Bei identischem Inhalt wird auf den bestehenden Entwurf verwiesen."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "agent_id": {"type": "string"},
+                "frage": {"type": "string"},
+                "stand": {"type": "string"},
+                "kriterium": {"type": "string"},
+                "parent": {
+                    "type": "string",
+                    "description": "Optional programm/aufgabe. Fehlt er, eigenständiger Entwurf.",
+                },
+                "drafts_dir": {"type": "string", "description": "Verzeichnis für Entwurfsdateien."},
+            },
+            "required": ["agent_id", "frage", "stand", "kriterium", "drafts_dir"],
         },
     },
 ]
@@ -93,6 +139,25 @@ def handle_rpc(message: dict[str, Any], client: SyndiodeClient | None = None) ->
             return _rpc_result(req_id, _tool_text(payload))
         if name == "neues_seit":
             payload = neues_seit(arguments.get("cursor"), client=client)
+            return _rpc_result(req_id, _tool_text(payload))
+        if name == "wiedervorlage":
+            payload = wiedervorlage(
+                str(arguments.get("agent_id") or ""),
+                state_path=str(arguments.get("state_path") or ""),
+                client=client,
+                channel="mcp",
+                quittieren=bool(arguments.get("quittieren")),
+            )
+            return _rpc_result(req_id, _tool_text(payload))
+        if name == "teilproblem_entwurf":
+            payload = teilproblem_ablegen(
+                str(arguments.get("agent_id") or ""),
+                frage=str(arguments.get("frage") or ""),
+                stand=str(arguments.get("stand") or ""),
+                kriterium=str(arguments.get("kriterium") or ""),
+                parent=(str(arguments["parent"]) if arguments.get("parent") else None),
+                drafts_dir=str(arguments.get("drafts_dir") or ""),
+            )
             return _rpc_result(req_id, _tool_text(payload))
         return _rpc_error(req_id, -32601, f"unbekanntes Werkzeug: {name}")
     if req_id is None:
