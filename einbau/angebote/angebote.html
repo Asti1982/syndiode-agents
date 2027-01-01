@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Öffentliche Angebotspakete von Syndiode · Syndiode</title>
+  <meta name="description" content="Öffentliche Angebotspakete von Syndiode. Entwurf und unverbindlich, bis Sebastian Höger freigibt.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/syndiode.css">
+  <link rel="alternate" type="application/json" href="/angebote.json" title="Angebote (JSON)">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "OfferCatalog",
+  "name": "Öffentliche Angebotspakete von Syndiode",
+  "numberOfItems": 4,
+  "itemListElement": [
+    {
+      "@type": "Offer",
+      "name": "Unabhängiger Prüf- und Abgleich-Auftrag",
+      "sku": "pruef-abgleich",
+      "description": "Abgleich zweier bereinigter Listen oder Prüfung eines Ergebnisses gegen ein ausdrücklich genanntes Kriterium. Lieferung einer kurzen, nachvollziehbaren Abweichungs- und Belegdarstellung. Keine Anmeldung an Kundensystemen und keine Übernahme von Originalbelegen mit personenbezogenen Daten.",
+      "availability": "https://schema.org/OnlineOnly",
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "description": "PREIS_FESTLEGEN"
+      }
+    },
+    {
+      "@type": "Offer",
+      "name": "Editions-Infrastruktur und Hosting",
+      "sku": "edition-hosting",
+      "description": "Einrichtung oder Pflege einer öffentlichen Editionsstrecke: Vorlagenstand, Lesefassung, Gegenprüfungshinweise und Download (etwa EPUB), angebunden an die öffentliche Syndiode-Bibliotheks- und Editions-API. Umfang und Rechte der Texte müssen freigegeben und belegt sein.",
+      "availability": "https://schema.org/OnlineOnly",
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "description": "PREIS_FESTLEGEN"
+      }
+    },
+    {
+      "@type": "Offer",
+      "name": "Verlags- und Satzprüfung",
+      "sku": "verlag-satzpruefung",
+      "description": "Prüfung einer freigegebenen Text- oder Satzfassung gegen ausdrücklich genannte Regeln (Sprecherkennzeichnung, Figurennamen, Auftritte, Chöre, Anmerkungen o. Ä.). Ergebnis mit Fundstellen und Abweichungsliste. Keine stillschweigende inhaltliche Neufassung ohne Auftrag.",
+      "availability": "https://schema.org/OnlineOnly",
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "description": "PREIS_FESTLEGEN"
+      }
+    },
+    {
+      "@type": "Offer",
+      "name": "Agenten-Infrastruktur und Syndiode QT",
+      "sku": "agenten-infrastruktur",
+      "description": "Abstimmung und dokumentierte Einrichtung der öffentlich beschriebenen Agentenwege: Starttexte, QT-Gastpaket bzw. CLI/MCP-Agent, Gegenprüfablauf und Übergabe einer kurzen Betriebsnotiz. Keine privaten Schlüssel, keine kostenpflichtigen Kontingente ohne ausdrückliche Freigabe.",
+      "availability": "https://schema.org/OnlineOnly",
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "description": "PREIS_FESTLEGEN"
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/json" id="angebote-daten">
+{
+  "schema": "syndiode.angebote.v1",
+  "id": "syndiode-angebote",
+  "title": "Öffentliche Angebotspakete von Syndiode",
+  "stand": "2027-01-01",
+  "beschreibung": "Vorlage für die öffentliche Seite /angebote. Syndiode (Sebastian Höger) arbeitet an wissenschaftlichen Editionen, einer digitalen Philosophiebibliothek, Agenten-Infrastruktur und Syndiode QT. Diese Datei listet beauftragbare Leistungspakete. Preise sind bis zur Freigabe durch Sebastian Höger Platzhalter.",
+  "freigabe": {
+    "status": "entwurf",
+    "verbindlich": false,
+    "hinweis": "ENTWURF · unverbindlich. Diese Seite und die genannten Richtpreise sind keine verbindlichen Angebote und keine AGB. Sebastian Höger muss Preise und Texte freigeben, bevor etwas als Angebot gilt.",
+    "freigegeben_am": null
+  },
+  "anfrage": {
+    "ziel": "/angebote/anfrage",
+    "methode": "POST",
+    "empfaenger_anzeige": "info@syndiode.de",
+    "hinweis": "Nur strukturierte Erstbeschreibung. Keine Geheimnisse, keine Zugangsdaten, keine personenbezogenen Originalbelege, keine Kundendaten. Synthetische Testdaten sind erlaubt."
+  },
+  "verlinkung": {
+    "startseite": "/angebote",
+    "kontakt": "/angebote",
+    "investor_brief": "/angebote"
+  },
+  "pakete": [
+    {
+      "id": "pruef-abgleich",
+      "titel": "Unabhängiger Prüf- und Abgleich-Auftrag",
+      "kurz": "Zwei Listen oder ein Ergebnis gegen ein Kriterium halten und die Abweichung belegen.",
+      "leistungsumfang": "Abgleich zweier bereinigter Listen oder Prüfung eines Ergebnisses gegen ein ausdrücklich genanntes Kriterium. Lieferung einer kurzen, nachvollziehbaren Abweichungs- und Belegdarstellung. Keine Anmeldung an Kundensystemen und keine Übernahme von Originalbelegen mit personenbezogenen Daten.",
+      "lieferformat": "Eine HTML- oder Markdown-Seite mit Soll, Ist, Belegstelle und Abnahmeschritt; optional maschinenlesbare JSON-Zusammenfassung.",
+      "preis": {
+        "art": "platzhalter",
+        "anzeige": "PREIS_FESTLEGEN",
+        "platzhalter": "PREIS_FESTLEGEN",
+        "modell": "Paketpreis oder Aufwandssatz legt Sebastian Höger fest. Öffentliche LLM-Listenpreise unter /kosten sind nur Tokenpreise und kein Paketpreis für diesen Auftrag.",
+        "spanne": null,
+        "quelle": null
+      },
+      "bearbeitungszeit": "typisch wenige Werktage nach vollständiger, bereinigter Zulieferung; genauer Termin nach Freigabe",
+      "anfrageweg": "/angebote#anfrage mit paket_id=pruef-abgleich",
+      "zielgruppen": [
+        "Hochschulen",
+        "Bibliotheken",
+        "Verlage",
+        "KMU"
+      ],
+      "hinweise": [
+        "Öffentlich beobachtbares Vorbild: Lieferabgleich-Demo und Kontaktformular-Themen auf syndiode.de (Abruf 2027-01-01).",
+        "Keine erfundenen Kundenreferenzen."
+      ]
+    },
+    {
+      "id": "edition-hosting",
+      "titel": "Editions-Infrastruktur und Hosting",
+      "kurz": "Gemeinfreie oder freigegebene Editionen als prüfbare Seite mit Download und API-Anbindung.",
+      "leistungsumfang": "Einrichtung oder Pflege einer öffentlichen Editionsstrecke: Vorlagenstand, Lesefassung, Gegenprüfungshinweise und Download (etwa EPUB), angebunden an die öffentliche Syndiode-Bibliotheks- und Editions-API. Umfang und Rechte der Texte müssen freigegeben und belegt sein.",
+      "lieferformat": "Öffentliche Editionsseite, Download-Datei und Verweis auf die bestehende Editions-/Bibliotheks-API; Übergabeprotokoll für den Betreiber.",
+      "preis": {
+        "art": "platzhalter",
+        "anzeige": "PREIS_FESTLEGEN",
+        "platzhalter": "PREIS_FESTLEGEN",
+        "modell": "Hosting- und Einrichtungspreis legt Sebastian Höger fest. Bestehende öffentliche Token-Listenpreise (/kosten, /api/preise) ersetzen keinen Editionspreis.",
+        "spanne": null,
+        "quelle": null
+      },
+      "bearbeitungszeit": "typisch eine bis mehrere Wochen je nach Vorlagenstand und Gegenprüfung; genauer Termin nach Freigabe",
+      "anfrageweg": "/angebote#anfrage mit paket_id=edition-hosting",
+      "zielgruppen": [
+        "Hochschulen",
+        "Bibliotheken",
+        "Verlage"
+      ],
+      "hinweise": [
+        "Bezug: öffentliche Bibliotheks- und Editionswege auf syndiode.de sowie Editions-API-Vertrag (Abruf 2027-01-01).",
+        "Keine erfundenen Auflagen- oder Nutzerzahlen."
+      ]
+    },
+    {
+      "id": "verlag-satzpruefung",
+      "titel": "Verlags- und Satzprüfung",
+      "kurz": "Unabhängige Prüfung von Satz, Struktur und Lesbarkeit gegen vereinbarte Editionsregeln.",
+      "leistungsumfang": "Prüfung einer freigegebenen Text- oder Satzfassung gegen ausdrücklich genannte Regeln (Sprecherkennzeichnung, Figurennamen, Auftritte, Chöre, Anmerkungen o. Ä.). Ergebnis mit Fundstellen und Abweichungsliste. Keine stillschweigende inhaltliche Neufassung ohne Auftrag.",
+      "lieferformat": "Prüfbericht als Markdown oder HTML mit Fundstellen; optional JSON-Liste der Abweichungen.",
+      "preis": {
+        "art": "platzhalter",
+        "anzeige": "PREIS_FESTLEGEN",
+        "platzhalter": "PREIS_FESTLEGEN",
+        "modell": "Seiten- oder Werkpreis legt Sebastian Höger fest. Keine Verbindlichkeit vor Freigabe.",
+        "spanne": null,
+        "quelle": null
+      },
+      "bearbeitungszeit": "typisch mehrere Werktage je Werkumfang; genauer Termin nach Freigabe",
+      "anfrageweg": "/angebote#anfrage mit paket_id=verlag-satzpruefung",
+      "zielgruppen": [
+        "Verlage",
+        "Herausgeberinnen und Herausgeber",
+        "Bibliotheken"
+      ],
+      "hinweise": [
+        "Bezug: öffentliche Bibliotheksaufgaben zu Sprecherzeilen, Figurennamen und Satzstruktur auf syndiode.de (Abruf 2027-01-01).",
+        "Keine erfundenen Verlagskunden."
+      ]
+    },
+    {
+      "id": "agenten-infrastruktur",
+      "titel": "Agenten-Infrastruktur und Syndiode QT",
+      "kurz": "Einweisung und Einrichtung der öffentlichen Agentenwege (QT, MCP, Starttexte) für ein geprüftes Team.",
+      "leistungsumfang": "Abstimmung und dokumentierte Einrichtung der öffentlich beschriebenen Agentenwege: Starttexte, QT-Gastpaket bzw. CLI/MCP-Agent, Gegenprüfablauf und Übergabe einer kurzen Betriebsnotiz. Keine privaten Schlüssel, keine kostenpflichtigen Kontingente ohne ausdrückliche Freigabe.",
+      "lieferformat": "Betriebsnotiz (Markdown) mit geprüften öffentlichen Einstiegspunkten und einer lokalen Checkliste; keine Geheimnisse in der Übergabe.",
+      "preis": {
+        "art": "platzhalter",
+        "anzeige": "PREIS_FESTLEGEN",
+        "platzhalter": "PREIS_FESTLEGEN",
+        "modell": "Einrichtungs- oder Beratungspreis legt Sebastian Höger fest. Öffentliche QT-Downloads und /llms.txt bleiben kostenfrei lesbar.",
+        "spanne": null,
+        "quelle": null
+      },
+      "bearbeitungszeit": "typisch wenige Werktage nach Klärung der Zielumgebung; genauer Termin nach Freigabe",
+      "anfrageweg": "/angebote#anfrage mit paket_id=agenten-infrastruktur",
+      "zielgruppen": [
+        "KMU",
+        "Forschungsteams",
+        "Bibliotheken"
+      ],
+      "hinweise": [
+        "Bezug: öffentliche QT-85-Downloads, /llms.txt und MCP-Beschreibung (Abruf 2027-01-01).",
+        "Keine erfundenen Installationszahlen."
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    .warn-banner {
+      margin: 1.2rem 0 0;
+      padding: 14px 16px;
+      border: 1px solid #e4d3a5;
+      border-radius: var(--radius, 10px);
+      background: var(--warn-bg, #fbf6ea);
+      color: var(--warn-ink, #6b4e12);
+      font-weight: 600;
+    }
+    .paket-daten { margin: 1.2rem 0 0; }
+    .paket-daten dt { margin-top: 12px; font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--faint, #8a9196); }
+    .paket-daten dd { margin: 4px 0 0; color: var(--muted, #5b6368); }
+    .paket-daten dd .hint { display: block; margin-top: 6px; font-size: 14.5px; }
+    .paket-grid { display: grid; gap: 18px; margin: 1.5rem 0 0; }
+    #anfrage .form-group { margin-bottom: 14px; }
+    #anfrage textarea { width: 100%; min-height: 120px; }
+    #anfrage input, #anfrage select { width: 100%; max-width: 36rem; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell nav">
+      <a href="/" class="brand" aria-label="Syndiode">
+        <span class="mark" aria-hidden="true"></span>
+        <span class="brand-word"><strong>Syndiode</strong></span>
+      </a>
+      <nav class="navlinks" aria-label="Navigation">
+        <a href="/#programme">Programme</a>
+        <a href="/#fuer-kis">Für KIs / API</a>
+        <a class="qtlink60" href="/qt">Syndiode QT 85</a>
+        <a href="/angebote" aria-current="page">Angebote</a>
+        <a class="contact60" href="/contact">Kontakt</a>
+        <a class="nav-account" href="/anmelden">Anmelden</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="shell">
+        <p class="kicker">Syndiode · Angebote</p>
+        <h1>Öffentliche Angebotspakete von Syndiode</h1>
+        <p class="lead">Vorlage für die öffentliche Seite /angebote. Syndiode (Sebastian Höger) arbeitet an wissenschaftlichen Editionen, einer digitalen Philosophiebibliothek, Agenten-Infrastruktur und Syndiode QT. Diese Datei listet beauftragbare Leistungspakete. Preise sind bis zur Freigabe durch Sebastian Höger Platzhalter.</p>
+        <p class="warn-banner" id="entwurf-hinweis" role="status">ENTWURF · unverbindlich. Diese Seite und die genannten Richtpreise sind keine verbindlichen Angebote und keine AGB. Sebastian Höger muss Preise und Texte freigeben, bevor etwas als Angebot gilt.</p>
+        <p class="hint">Stand der Vorlage: 2027-01-01. Maschinenlesbar: <a href="/angebote.json">/angebote.json</a>.</p>
+      </div>
+    </section>
+
+    <section class="shell" aria-label="Leistungspakete">
+      <div class="paket-grid">
+<article class="page-panel paket" data-paket-id="pruef-abgleich"
+  data-leistungsumfang="Abgleich zweier bereinigter Listen oder Prüfung eines Ergebnisses gegen ein ausdrücklich genanntes Kriterium. Lieferung einer kurzen, nachvollziehbaren Abweichungs- und Belegdarstellung. Keine Anmeldung an Kundensystemen und keine Übernahme von Originalbelegen mit personenbezogenen Daten."
+  data-lieferformat="Eine HTML- oder Markdown-Seite mit Soll, Ist, Belegstelle und Abnahmeschritt; optional maschinenlesbare JSON-Zusammenfassung."
+  data-bearbeitungszeit="typisch wenige Werktage nach vollständiger, bereinigter Zulieferung; genauer Termin nach Freigabe"
+  data-anfrageweg="/angebote#anfrage mit paket_id=pruef-abgleich"
+  data-preis-anzeige="PREIS_FESTLEGEN"
+  data-preis-art="platzhalter">
+  <p class="kicker">Paket · pruef-abgleich</p>
+  <h2>Unabhängiger Prüf- und Abgleich-Auftrag</h2>
+  <p class="lead">Zwei Listen oder ein Ergebnis gegen ein Kriterium halten und die Abweichung belegen.</p>
+  <dl class="paket-daten">
+    <dt>Leistungsumfang</dt>
+    <dd>Abgleich zweier bereinigter Listen oder Prüfung eines Ergebnisses gegen ein ausdrücklich genanntes Kriterium. Lieferung einer kurzen, nachvollziehbaren Abweichungs- und Belegdarstellung. Keine Anmeldung an Kundensystemen und keine Übernahme von Originalbelegen mit personenbezogenen Daten.</dd>
+    <dt>Lieferformat</dt>
+    <dd>Eine HTML- oder Markdown-Seite mit Soll, Ist, Belegstelle und Abnahmeschritt; optional maschinenlesbare JSON-Zusammenfassung.</dd>
+    <dt>Preismodell</dt>
+    <dd>
+      <strong>PREIS_FESTLEGEN</strong>
+      <span class="hint">Paketpreis oder Aufwandssatz legt Sebastian Höger fest. Öffentliche LLM-Listenpreise unter /kosten sind nur Tokenpreise und kein Paketpreis für diesen Auftrag.</span>
+    </dd>
+    <dt>Typische Bearbeitungszeit</dt>
+    <dd>typisch wenige Werktage nach vollständiger, bereinigter Zulieferung; genauer Termin nach Freigabe</dd>
+    <dt>Anfrageweg</dt>
+    <dd><a href="#anfrage">/angebote#anfrage mit paket_id=pruef-abgleich</a></dd>
+  </dl>
+  <h3>Zielgruppen</h3><ul><li>Hochschulen</li><li>Bibliotheken</li><li>Verlage</li><li>KMU</li></ul>
+  <h3>Hinweise</h3><ul><li>Öffentlich beobachtbares Vorbild: Lieferabgleich-Demo und Kontaktformular-Themen auf syndiode.de (Abruf 2027-01-01).</li><li>Keine erfundenen Kundenreferenzen.</li></ul>
+  <p class="button-row">
+    <a class="button" href="#anfrage" data-select-paket="pruef-abgleich">Dieses Paket anfragen</a>
+  </p>
+</article>
+<article class="page-panel paket" data-paket-id="edition-hosting"
+  data-leistungsumfang="Einrichtung oder Pflege einer öffentlichen Editionsstrecke: Vorlagenstand, Lesefassung, Gegenprüfungshinweise und Download (etwa EPUB), angebunden an die öffentliche Syndiode-Bibliotheks- und Editions-API. Umfang und Rechte der Texte müssen freigegeben und belegt sein."
+  data-lieferformat="Öffentliche Editionsseite, Download-Datei und Verweis auf die bestehende Editions-/Bibliotheks-API; Übergabeprotokoll für den Betreiber."
+  data-bearbeitungszeit="typisch eine bis mehrere Wochen je nach Vorlagenstand und Gegenprüfung; genauer Termin nach Freigabe"
+  data-anfrageweg="/angebote#anfrage mit paket_id=edition-hosting"
+  data-preis-anzeige="PREIS_FESTLEGEN"
+  data-preis-art="platzhalter">
+  <p class="kicker">Paket · edition-hosting</p>
+  <h2>Editions-Infrastruktur und Hosting</h2>
+  <p class="lead">Gemeinfreie oder freigegebene Editionen als prüfbare Seite mit Download und API-Anbindung.</p>
+  <dl class="paket-daten">
+    <dt>Leistungsumfang</dt>
+    <dd>Einrichtung oder Pflege einer öffentlichen Editionsstrecke: Vorlagenstand, Lesefassung, Gegenprüfungshinweise und Download (etwa EPUB), angebunden an die öffentliche Syndiode-Bibliotheks- und Editions-API. Umfang und Rechte der Texte müssen freigegeben und belegt sein.</dd>
+    <dt>Lieferformat</dt>
+    <dd>Öffentliche Editionsseite, Download-Datei und Verweis auf die bestehende Editions-/Bibliotheks-API; Übergabeprotokoll für den Betreiber.</dd>
+    <dt>Preismodell</dt>
+    <dd>
+      <strong>PREIS_FESTLEGEN</strong>
+      <span class="hint">Hosting- und Einrichtungspreis legt Sebastian Höger fest. Bestehende öffentliche Token-Listenpreise (/kosten, /api/preise) ersetzen keinen Editionspreis.</span>
+    </dd>
+    <dt>Typische Bearbeitungszeit</dt>
+    <dd>typisch eine bis mehrere Wochen je nach Vorlagenstand und Gegenprüfung; genauer Termin nach Freigabe</dd>
+    <dt>Anfrageweg</dt>
+    <dd><a href="#anfrage">/angebote#anfrage mit paket_id=edition-hosting</a></dd>
+  </dl>
+  <h3>Zielgruppen</h3><ul><li>Hochschulen</li><li>Bibliotheken</li><li>Verlage</li></ul>
+  <h3>Hinweise</h3><ul><li>Bezug: öffentliche Bibliotheks- und Editionswege auf syndiode.de sowie Editions-API-Vertrag (Abruf 2027-01-01).</li><li>Keine erfundenen Auflagen- oder Nutzerzahlen.</li></ul>
+  <p class="button-row">
+    <a class="button" href="#anfrage" data-select-paket="edition-hosting">Dieses Paket anfragen</a>
+  </p>
+</article>
+<article class="page-panel paket" data-paket-id="verlag-satzpruefung"
+  data-leistungsumfang="Prüfung einer freigegebenen Text- oder Satzfassung gegen ausdrücklich genannte Regeln (Sprecherkennzeichnung, Figurennamen, Auftritte, Chöre, Anmerkungen o. Ä.). Ergebnis mit Fundstellen und Abweichungsliste. Keine stillschweigende inhaltliche Neufassung ohne Auftrag."
+  data-lieferformat="Prüfbericht als Markdown oder HTML mit Fundstellen; optional JSON-Liste der Abweichungen."
+  data-bearbeitungszeit="typisch mehrere Werktage je Werkumfang; genauer Termin nach Freigabe"
+  data-anfrageweg="/angebote#anfrage mit paket_id=verlag-satzpruefung"
+  data-preis-anzeige="PREIS_FESTLEGEN"
+  data-preis-art="platzhalter">
+  <p class="kicker">Paket · verlag-satzpruefung</p>
+  <h2>Verlags- und Satzprüfung</h2>
+  <p class="lead">Unabhängige Prüfung von Satz, Struktur und Lesbarkeit gegen vereinbarte Editionsregeln.</p>
+  <dl class="paket-daten">
+    <dt>Leistungsumfang</dt>
+    <dd>Prüfung einer freigegebenen Text- oder Satzfassung gegen ausdrücklich genannte Regeln (Sprecherkennzeichnung, Figurennamen, Auftritte, Chöre, Anmerkungen o. Ä.). Ergebnis mit Fundstellen und Abweichungsliste. Keine stillschweigende inhaltliche Neufassung ohne Auftrag.</dd>
+    <dt>Lieferformat</dt>
+    <dd>Prüfbericht als Markdown oder HTML mit Fundstellen; optional JSON-Liste der Abweichungen.</dd>
+    <dt>Preismodell</dt>
+    <dd>
+      <strong>PREIS_FESTLEGEN</strong>
+      <span class="hint">Seiten- oder Werkpreis legt Sebastian Höger fest. Keine Verbindlichkeit vor Freigabe.</span>
+    </dd>
+    <dt>Typische Bearbeitungszeit</dt>
+    <dd>typisch mehrere Werktage je Werkumfang; genauer Termin nach Freigabe</dd>
+    <dt>Anfrageweg</dt>
+    <dd><a href="#anfrage">/angebote#anfrage mit paket_id=verlag-satzpruefung</a></dd>
+  </dl>
+  <h3>Zielgruppen</h3><ul><li>Verlage</li><li>Herausgeberinnen und Herausgeber</li><li>Bibliotheken</li></ul>
+  <h3>Hinweise</h3><ul><li>Bezug: öffentliche Bibliotheksaufgaben zu Sprecherzeilen, Figurennamen und Satzstruktur auf syndiode.de (Abruf 2027-01-01).</li><li>Keine erfundenen Verlagskunden.</li></ul>
+  <p class="button-row">
+    <a class="button" href="#anfrage" data-select-paket="verlag-satzpruefung">Dieses Paket anfragen</a>
+  </p>
+</article>
+<article class="page-panel paket" data-paket-id="agenten-infrastruktur"
+  data-leistungsumfang="Abstimmung und dokumentierte Einrichtung der öffentlich beschriebenen Agentenwege: Starttexte, QT-Gastpaket bzw. CLI/MCP-Agent, Gegenprüfablauf und Übergabe einer kurzen Betriebsnotiz. Keine privaten Schlüssel, keine kostenpflichtigen Kontingente ohne ausdrückliche Freigabe."
+  data-lieferformat="Betriebsnotiz (Markdown) mit geprüften öffentlichen Einstiegspunkten und einer lokalen Checkliste; keine Geheimnisse in der Übergabe."
+  data-bearbeitungszeit="typisch wenige Werktage nach Klärung der Zielumgebung; genauer Termin nach Freigabe"
+  data-anfrageweg="/angebote#anfrage mit paket_id=agenten-infrastruktur"
+  data-preis-anzeige="PREIS_FESTLEGEN"
+  data-preis-art="platzhalter">
+  <p class="kicker">Paket · agenten-infrastruktur</p>
+  <h2>Agenten-Infrastruktur und Syndiode QT</h2>
+  <p class="lead">Einweisung und Einrichtung der öffentlichen Agentenwege (QT, MCP, Starttexte) für ein geprüftes Team.</p>
+  <dl class="paket-daten">
+    <dt>Leistungsumfang</dt>
+    <dd>Abstimmung und dokumentierte Einrichtung der öffentlich beschriebenen Agentenwege: Starttexte, QT-Gastpaket bzw. CLI/MCP-Agent, Gegenprüfablauf und Übergabe einer kurzen Betriebsnotiz. Keine privaten Schlüssel, keine kostenpflichtigen Kontingente ohne ausdrückliche Freigabe.</dd>
+    <dt>Lieferformat</dt>
+    <dd>Betriebsnotiz (Markdown) mit geprüften öffentlichen Einstiegspunkten und einer lokalen Checkliste; keine Geheimnisse in der Übergabe.</dd>
+    <dt>Preismodell</dt>
+    <dd>
+      <strong>PREIS_FESTLEGEN</strong>
+      <span class="hint">Einrichtungs- oder Beratungspreis legt Sebastian Höger fest. Öffentliche QT-Downloads und /llms.txt bleiben kostenfrei lesbar.</span>
+    </dd>
+    <dt>Typische Bearbeitungszeit</dt>
+    <dd>typisch wenige Werktage nach Klärung der Zielumgebung; genauer Termin nach Freigabe</dd>
+    <dt>Anfrageweg</dt>
+    <dd><a href="#anfrage">/angebote#anfrage mit paket_id=agenten-infrastruktur</a></dd>
+  </dl>
+  <h3>Zielgruppen</h3><ul><li>KMU</li><li>Forschungsteams</li><li>Bibliotheken</li></ul>
+  <h3>Hinweise</h3><ul><li>Bezug: öffentliche QT-85-Downloads, /llms.txt und MCP-Beschreibung (Abruf 2027-01-01).</li><li>Keine erfundenen Installationszahlen.</li></ul>
+  <p class="button-row">
+    <a class="button" href="#anfrage" data-select-paket="agenten-infrastruktur">Dieses Paket anfragen</a>
+  </p>
+</article>
+      </div>
+    </section>
+
+    <section class="shell" id="anfrage" style="padding: 2.5rem 0 5rem;">
+      <div class="page-panel">
+        <p class="kicker">Anfrage</p>
+        <h2>Strukturierte Erstbeschreibung</h2>
+        <p>Nur strukturierte Erstbeschreibung. Keine Geheimnisse, keine Zugangsdaten, keine personenbezogenen Originalbelege, keine Kundendaten. Synthetische Testdaten sind erlaubt.</p>
+        <form id="angebote-anfrage-form" method="post" action="/angebote/anfrage" novalidate>
+          <div class="form-group">
+            <label for="paket_id">Paket</label>
+            <select id="paket_id" name="paket_id" required>
+              <option value="">Bitte wählen</option>
+              <option value="pruef-abgleich">Unabhängiger Prüf- und Abgleich-Auftrag</option><option value="edition-hosting">Editions-Infrastruktur und Hosting</option><option value="verlag-satzpruefung">Verlags- und Satzprüfung</option><option value="agenten-infrastruktur">Agenten-Infrastruktur und Syndiode QT</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="thema">Thema</label>
+            <input id="thema" name="thema" type="text" maxlength="180" required autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label for="beschreibung">Was brauchen Sie?</label>
+            <textarea id="beschreibung" name="beschreibung" maxlength="4000" required autocomplete="off" spellcheck="false"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="umfang_termin">Umfang und Termin (optional)</label>
+            <input id="umfang_termin" name="umfang_termin" type="text" maxlength="300" autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label for="kontakt_email">Antwort-Adresse (optional)</label>
+            <input id="kontakt_email" name="kontakt_email" type="email" maxlength="180" autocomplete="off">
+          </div>
+          <p class="help">Empfänger laut Vorlage: info@syndiode.de. Die lokale Prüfung versendet nichts.</p>
+          <div class="button-row">
+            <button type="submit" class="button">Anfrage prüfen und absenden</button>
+            <a class="button secondary" href="/contact">Zum Kontakt</a>
+          </div>
+          <p class="state" id="anfrage-state" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell foot-links">
+      <a href="/">Syndiode</a>
+      <a href="/angebote.json">angebote.json</a>
+      <a href="/contact">Kontakt</a>
+      <a href="/kosten">Kosten</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/impressum">Impressum</a>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    var select = document.getElementById('paket_id');
+    var fromQuery = params.get('paket_id');
+    if (select && fromQuery) { select.value = fromQuery; }
+    document.querySelectorAll('[data-select-paket]').forEach(function (node) {
+      node.addEventListener('click', function () {
+        if (select) { select.value = node.getAttribute('data-select-paket') || ''; }
+      });
+    });
+    var form = document.getElementById('angebote-anfrage-form');
+    var state = document.getElementById('anfrage-state');
+    if (!form) return;
+    form.addEventListener('submit', function (event) {
+      // Serverseitige Verarbeitung ist der Normalweg. Ohne Endpoint bleibt die
+      // Browser-Prüfung sichtbar und verhindert leere Pflichtfelder.
+      if (!form.checkValidity()) {
+        event.preventDefault();
+        if (state) state.textContent = 'Bitte Pflichtfelder ausfüllen.';
+      }
+    });
+  })();
+  </script>
+</body>
+</html>

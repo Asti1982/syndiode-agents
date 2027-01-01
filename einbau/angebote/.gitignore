@@ -1,0 +1,3 @@
+fixtures/anfragen-lokal.jsonl
+__pycache__/
+*.py[cod]
