@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="kant-aufklaerung-aa08-035-1-8">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Kant, Beantwortung der Frage: Was ist Aufklärung? — AA VIII 35,1–8</title>
+        <author>Immanuel Kant</author>
+        <editor>Syndiode-Musteredition</editor>
+      </titleStmt>
+      <publicationStmt>
+        <publisher>Syndiode</publisher>
+        <availability status="free">
+          <p>Quelltext Kant gemeinfrei. Editorische Schichten CC BY 4.0.</p>
+        </availability>
+      </publicationStmt>
+      <sourceDesc>
+        <bibl>Immanuel Kant: Beantwortung der Frage: Was ist Aufklärung?. In: Kant's gesammelte Schriften (Akademie-Ausgabe, AA), Band VIII, Berlin 1912, S. 35, Z. 1–8. Digitalisat: Bonner Kant-Korpus (korpora.org), http://www.korpora.org/kant/aa08/035.html (Abruf 2027-01-01).</bibl>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <editorialDecl>
+        <p>Vier Schichten: Befund, diplomatische Umschrift, Textkonstitution, Präsentation. Abweichungen stehen in choice/orig/reg; Begründungen in note. Richtlinie: regeln-modernisierend-v1 (Modernisierende Lesetext-Richtlinie).</p>
+      </editorialDecl>
+    </encodingDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div type="edition" xml:id="lesetext">
+        <p xml:id="p-aa08-035">
+          <lb n="1"/>Aufklärung ist der Ausgang des Menschen aus seiner selbst
+          <lb n="2"/>verschuldeten Unmündigkeit. Unmündigkeit ist das Unvermögen,
+          <lb n="3"/>sich seines Verstandes ohne Leitung eines anderen zu bedienen. Selbstverschuldet
+          <lb n="4"/>ist diese Unmündigkeit, wenn die Ursache derselben nicht am
+          <lb n="5"/>Mangel des Verstandes, sondern der Entschließung und des <choice xml:id="d-modernize_muthes-01"><orig>Muthes</orig><reg>Mutes</reg></choice> liegt,
+          <lb n="6"/>sich seiner ohne Leitung eines <choice xml:id="d-modernize_andern-03"><orig>andern</orig><reg>anderen</reg></choice> zu bedienen. <choice xml:id="d-capitalize_latin_sententia-02"><orig><hi rend="italic">sapere aude!</hi></orig><reg><hi rend="italic">Sapere aude!</hi></reg></choice> habe
+          <lb n="7"/><choice xml:id="d-modernize_muth-04"><orig>Muth</orig><reg>Mut</reg></choice> dich deines eigenen Verstandes zu bedienen! Ist also der Wahlspruch
+          <lb n="8"/>der Aufklärung.
+        </p>
+        <div type="editorial-notes">
+          <note type="editorial" xml:id="note-d-modernize_muthes-01" target="#d-modernize_muthes-01" resp="#ruleset-regeln-modernisierend-v1">Historisches ‚Muthes‘ wird nach der modernisierenden Richtlinie zu ‚Mutes‘. Regel: modernize_muthes.</note>
+          <note type="editorial" xml:id="note-d-capitalize_latin_sententia-02" target="#d-capitalize_latin_sententia-02" resp="#ruleset-regeln-modernisierend-v1">Lateinische Sentenzen werden in der Lesefassung kapitalisiert. Regel: capitalize_latin_sententia.</note>
+          <note type="editorial" xml:id="note-d-modernize_andern-03" target="#d-modernize_andern-03" resp="#ruleset-regeln-modernisierend-v1">Synkopiertes ‚andern‘ wird zu ‚anderen‘ modernisiert; die diplomatische Schicht bleibt unverändert. Regel: modernize_andern.</note>
+          <note type="editorial" xml:id="note-d-modernize_muth-04" target="#d-modernize_muth-04" resp="#ruleset-regeln-modernisierend-v1">Historisches ‚Muth‘ wird nach der modernisierenden Richtlinie zu ‚Mut‘. Regel: modernize_muth.</note>
+        </div>
+      </div>
+    </body>
+  </text>
+</TEI>

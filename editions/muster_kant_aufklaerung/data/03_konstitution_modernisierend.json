@@ -1,0 +1,163 @@
+{
+  "$comment": "SPDX-License-Identifier: CC-BY-4.0. Copyright 2026 Sebastian Höger, Syndiode. Abgeleitet aus diplomatischer Umschrift + Richtlinie.",
+  "schema": "syndiode.edition.konstitution.v1",
+  "id": "kant-aufklaerung-aa08-035-1-8-diplomatisch-konstitution-regeln-modernisierend-v1",
+  "befund_ref": "01_befund.json",
+  "diplomatisch_ref": "02_diplomatisch.json",
+  "ruleset_id": "regeln-modernisierend-v1",
+  "ruleset_title": "Modernisierende Lesetext-Richtlinie",
+  "decisions": [
+    {
+      "id": "d-modernize_muthes-01",
+      "locus": {
+        "page": 35,
+        "line": 5,
+        "match": "Muthes",
+        "source_start": 57,
+        "source_end": 63
+      },
+      "before": "Muthes",
+      "after": "Mutes",
+      "rule": "modernize_muthes",
+      "rationale": "Historisches ‚Muthes‘ wird nach der modernisierenden Richtlinie zu ‚Mutes‘.",
+      "tei_target": "d-modernize_muthes-01"
+    },
+    {
+      "id": "d-capitalize_latin_sententia-02",
+      "locus": {
+        "page": 35,
+        "line": 6,
+        "match": "sapere aude!",
+        "source_start": 51,
+        "source_end": 63
+      },
+      "before": "sapere aude!",
+      "after": "Sapere aude!",
+      "rule": "capitalize_latin_sententia",
+      "rationale": "Lateinische Sentenzen werden in der Lesefassung kapitalisiert.",
+      "tei_target": "d-capitalize_latin_sententia-02"
+    },
+    {
+      "id": "d-modernize_andern-03",
+      "locus": {
+        "page": 35,
+        "line": 6,
+        "match": "andern",
+        "source_start": 31,
+        "source_end": 37
+      },
+      "before": "andern",
+      "after": "anderen",
+      "rule": "modernize_andern",
+      "rationale": "Synkopiertes ‚andern‘ wird zu ‚anderen‘ modernisiert; die diplomatische Schicht bleibt unverändert.",
+      "tei_target": "d-modernize_andern-03"
+    },
+    {
+      "id": "d-modernize_muth-04",
+      "locus": {
+        "page": 35,
+        "line": 7,
+        "match": "Muth",
+        "source_start": 0,
+        "source_end": 4
+      },
+      "before": "Muth",
+      "after": "Mut",
+      "rule": "modernize_muth",
+      "rationale": "Historisches ‚Muth‘ wird nach der modernisierenden Richtlinie zu ‚Mut‘.",
+      "tei_target": "d-modernize_muth-04"
+    }
+  ],
+  "lines": [
+    {
+      "n": 1,
+      "page": 35,
+      "text": "Aufklärung ist der Ausgang des Menschen aus seiner selbst"
+    },
+    {
+      "n": 2,
+      "page": 35,
+      "text": "verschuldeten Unmündigkeit. Unmündigkeit ist das Unvermögen,"
+    },
+    {
+      "n": 3,
+      "page": 35,
+      "text": "sich seines Verstandes ohne Leitung eines anderen zu bedienen. Selbstverschuldet"
+    },
+    {
+      "n": 4,
+      "page": 35,
+      "text": "ist diese Unmündigkeit, wenn die Ursache derselben nicht am"
+    },
+    {
+      "n": 5,
+      "page": 35,
+      "text": "Mangel des Verstandes, sondern der Entschließung und des Mutes liegt,",
+      "tei_segments": [
+        {
+          "source_start": 57,
+          "source_end": 63,
+          "text": "Mutes",
+          "decisions": [
+            "d-modernize_muthes-01"
+          ],
+          "tei_target": "d-modernize_muthes-01"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "page": 35,
+      "text": "sich seiner ohne Leitung eines anderen zu bedienen. Sapere aude! habe",
+      "highlights": [
+        {
+          "start": 52,
+          "end": 64,
+          "rend": "italic"
+        }
+      ],
+      "tei_segments": [
+        {
+          "source_start": 31,
+          "source_end": 37,
+          "text": "anderen",
+          "decisions": [
+            "d-modernize_andern-03"
+          ],
+          "tei_target": "d-modernize_andern-03"
+        },
+        {
+          "source_start": 51,
+          "source_end": 63,
+          "text": "Sapere aude!",
+          "decisions": [
+            "d-capitalize_latin_sententia-02"
+          ],
+          "tei_target": "d-capitalize_latin_sententia-02"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "page": 35,
+      "text": "Mut dich deines eigenen Verstandes zu bedienen! Ist also der Wahlspruch",
+      "tei_segments": [
+        {
+          "source_start": 0,
+          "source_end": 4,
+          "text": "Mut",
+          "decisions": [
+            "d-modernize_muth-04"
+          ],
+          "tei_target": "d-modernize_muth-04"
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "page": 35,
+      "text": "der Aufklärung."
+    }
+  ],
+  "plain": "Aufklärung ist der Ausgang des Menschen aus seiner selbst\nverschuldeten Unmündigkeit. Unmündigkeit ist das Unvermögen,\nsich seines Verstandes ohne Leitung eines anderen zu bedienen. Selbstverschuldet\nist diese Unmündigkeit, wenn die Ursache derselben nicht am\nMangel des Verstandes, sondern der Entschließung und des Mutes liegt,\nsich seiner ohne Leitung eines anderen zu bedienen. Sapere aude! habe\nMut dich deines eigenen Verstandes zu bedienen! Ist also der Wahlspruch\nder Aufklärung."
+}

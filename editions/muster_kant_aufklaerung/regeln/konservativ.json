@@ -1,0 +1,17 @@
+{
+  "$comment": "SPDX-License-Identifier: CC-BY-4.0. Copyright 2026 Sebastian Höger, Syndiode",
+  "schema": "syndiode.edition.regeln.v1",
+  "id": "regeln-konservativ-v1",
+  "title": "Konservative Lesetext-Richtlinie",
+  "description": "Bewahrt historische Orthographie; greift nur bei lateinischer Sentenz und klaren Lesemarkierungen ein.",
+  "rules": [
+    {
+      "id": "capitalize_latin_sententia",
+      "action": "replace",
+      "match": "sapere aude!",
+      "replacement": "Sapere aude!",
+      "scope": "token",
+      "rationale_template": "Lateinische Sentenzen werden in der Lesefassung am Satzanfang der Sentenz kapitalisiert, ohne den übrigen Wortlaut zu modernisieren."
+    }
+  ]
+}

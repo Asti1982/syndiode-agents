@@ -1,0 +1,57 @@
+{
+  "$comment": "SPDX-License-Identifier: CC-BY-4.0. Copyright 2026 Sebastian Höger, Syndiode. Umschrift nach AA VIII 35,1–8 (gemeinfrei).",
+  "schema": "syndiode.edition.diplomatisch.v1",
+  "id": "kant-aufklaerung-aa08-035-1-8-diplomatisch",
+  "befund_ref": "01_befund.json",
+  "witness_id": "AA08",
+  "principle": "Zeichengetreu zur angegebenen digitalen Quelle; Zeilenumbrüche, Orthographie und Kursivierung bleiben erhalten. Hervorhebungen verwenden Zeichenpositionen ab 0, das Ende ist ausgeschlossen.",
+  "lines": [
+    {
+      "n": 1,
+      "page": 35,
+      "text": "Aufklärung ist der Ausgang des Menschen aus seiner selbst"
+    },
+    {
+      "n": 2,
+      "page": 35,
+      "text": "verschuldeten Unmündigkeit. Unmündigkeit ist das Unvermögen,"
+    },
+    {
+      "n": 3,
+      "page": 35,
+      "text": "sich seines Verstandes ohne Leitung eines anderen zu bedienen. Selbstverschuldet"
+    },
+    {
+      "n": 4,
+      "page": 35,
+      "text": "ist diese Unmündigkeit, wenn die Ursache derselben nicht am"
+    },
+    {
+      "n": 5,
+      "page": 35,
+      "text": "Mangel des Verstandes, sondern der Entschließung und des Muthes liegt,"
+    },
+    {
+      "n": 6,
+      "page": 35,
+      "text": "sich seiner ohne Leitung eines andern zu bedienen. sapere aude! habe",
+      "highlights": [
+        {
+          "start": 51,
+          "end": 63,
+          "rend": "italic"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "page": 35,
+      "text": "Muth dich deines eigenen Verstandes zu bedienen! Ist also der Wahlspruch"
+    },
+    {
+      "n": 8,
+      "page": 35,
+      "text": "der Aufklärung."
+    }
+  ]
+}

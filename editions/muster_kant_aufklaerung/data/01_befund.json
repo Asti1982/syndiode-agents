@@ -1,0 +1,63 @@
+{
+  "$comment": "SPDX-License-Identifier: CC-BY-4.0. Copyright 2026 Sebastian Höger, Syndiode. Quelltext Kant: gemeinfrei.",
+  "schema": "syndiode.edition.befund.v1",
+  "id": "kant-aufklaerung-aa08-035-1-8",
+  "title": "Kant, Beantwortung der Frage: Was ist Aufklärung? — AA VIII 35,1–8",
+  "work": {
+    "author": "Immanuel Kant",
+    "title": "Beantwortung der Frage: Was ist Aufklärung?",
+    "first_print": {
+      "series": "Berlinische Monatsschrift",
+      "issue": "Dezember 1784",
+      "pages": "481–494",
+      "note": "Erstdruck; hier nicht zeilenweise kollationiert."
+    }
+  },
+  "reference_edition": {
+    "series": "Kant's gesammelte Schriften (Akademie-Ausgabe, AA)",
+    "editor": "Königlich Preußische Akademie der Wissenschaften",
+    "volume": 8,
+    "volume_label": "VIII",
+    "volume_title": "Abhandlungen nach 1781",
+    "place": "Berlin",
+    "year": 1912,
+    "page": 35,
+    "lines": {
+      "from": 1,
+      "to": 8
+    },
+    "citation": "AA VIII 35,1–8"
+  },
+  "witnesses": [
+    {
+      "id": "AA08",
+      "role": "leittext",
+      "label": "Akademie-Ausgabe Band VIII, Seite 35",
+      "kind": "print_edition_digitized",
+      "citation": "AA VIII 35,1–8"
+    }
+  ],
+  "digitization": {
+    "provider": "Bonner Kant-Korpus (korpora.org)",
+    "page_id": "aa08/035",
+    "url": "http://www.korpora.org/kant/aa08/035.html",
+    "retrieved": "2027-01-01",
+    "note": "Öffentlich abrufbare zeilengetreue Digitalsicht der AA-Seite 35. Abruf ohne Anmeldung."
+  },
+  "rights": {
+    "source_text": "gemeinfrei",
+    "editorial_layers": "CC-BY-4.0",
+    "attribution": "Immanuel Kant; editorische Schichten: Syndiode / Sebastian Höger",
+    "exclusions": [
+      "Kein Rickert-Material",
+      "Keine privaten Archivdaten",
+      "Keine geschlossenen Editionsdaten"
+    ]
+  },
+  "metadata": {
+    "language": "de",
+    "program_task": "singularity/e-oeffentliche-vier-schichten-373572",
+    "purpose": "Öffentliche Musteredition für Syndiodes Vier-Schichten-Prinzip",
+    "created": "2027-01-01"
+  }
+}
