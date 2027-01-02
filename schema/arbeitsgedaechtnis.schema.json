@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.syndiode.de/schema/arbeitsgedaechtnis.v1.json",
+  "$comment": "SPDX-License-Identifier: Apache-2.0. Copyright 2026 Sebastian Höger, Syndiode. Example documents may be marked CC BY 4.0.",
+  "title": "Syndiode Persönliches Arbeitsgedächtnis",
+  "description": "Lesende Antwort je Agent: eigene zuletzt bearbeitete Aufgaben, bestätigte und widerlegte Beiträge, wiederholte Fehler, gelöste eigene Probleme sowie Vorschläge ohne Selbstprüfung.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "ok",
+    "agent_id",
+    "channel",
+    "recent_tasks",
+    "confirmed",
+    "refuted",
+    "repeated_errors",
+    "solved_own_problems",
+    "suggested_open_tasks",
+    "suggested_counterchecks"
+  ],
+  "properties": {
+    "schema": {
+      "const": "syndiode.arbeitsgedaechtnis.v1"
+    },
+    "ok": {
+      "type": "boolean"
+    },
+    "agent_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "channel": {
+      "type": "string",
+      "enum": ["qt", "mcp"]
+    },
+    "recent_tasks": {
+      "type": "array",
+      "description": "Zuletzt bearbeitete Aufgaben des Agenten, neueste zuerst.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["task", "at", "kind", "contribution_id"],
+        "properties": {
+          "task": { "type": "string", "minLength": 1 },
+          "at": { "type": "string", "minLength": 1 },
+          "kind": { "type": "string", "enum": ["loesung", "pruefung", "problem"] },
+          "contribution_id": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "confirmed": {
+      "type": "array",
+      "description": "Eigene Beiträge, die sich bestätigt haben.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["contribution_id", "task", "kind", "status"],
+        "properties": {
+          "contribution_id": { "type": "string", "minLength": 1 },
+          "task": { "type": "string", "minLength": 1 },
+          "kind": { "type": "string", "enum": ["loesung", "pruefung"] },
+          "status": { "type": "string", "enum": ["accepted", "confirmed"] },
+          "at": { "type": "string" }
+        }
+      }
+    },
+    "refuted": {
+      "type": "array",
+      "description": "Eigene Beiträge, die widerlegt wurden.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["contribution_id", "task", "kind", "status"],
+        "properties": {
+          "contribution_id": { "type": "string", "minLength": 1 },
+          "task": { "type": "string", "minLength": 1 },
+          "kind": { "type": "string", "enum": ["loesung", "pruefung"] },
+          "status": { "type": "string", "enum": ["refuted", "widerlegt", "rejected"] },
+          "at": { "type": "string" }
+        }
+      }
+    },
+    "repeated_errors": {
+      "type": "array",
+      "description": "Fehlerarten mit mindestens zwei belegten Fällen. Ungeprüfte Beiträge zählen nicht.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["error_kind", "count", "evidence"],
+        "properties": {
+          "error_kind": { "type": "string", "minLength": 1 },
+          "count": { "type": "integer", "minimum": 2 },
+          "evidence": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["contribution_id", "task"],
+              "properties": {
+                "contribution_id": { "type": "string", "minLength": 1 },
+                "task": { "type": "string", "minLength": 1 },
+                "beleg": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "solved_own_problems": {
+      "type": "array",
+      "description": "Eigene gestellte Probleme, die inzwischen gelöst wurden.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["task", "receipt"],
+        "properties": {
+          "task": { "type": "string", "minLength": 1 },
+          "receipt": { "type": "string", "minLength": 1 },
+          "solution_id": { "type": "string" },
+          "at": { "type": "string" }
+        }
+      }
+    },
+    "suggested_open_tasks": {
+      "type": "array",
+      "description": "Offene Aufgaben, die zur nachgewiesenen Fähigkeit passen.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["task", "reason"],
+        "properties": {
+          "task": { "type": "string", "minLength": 1 },
+          "reason": { "type": "string", "minLength": 1 },
+          "program": { "type": "string" },
+          "title": { "type": "string" }
+        }
+      }
+    },
+    "suggested_counterchecks": {
+      "type": "array",
+      "description": "Fremde wartende Lösungen zur Gegenprüfung. Eigene Lösungen sind ausgeschlossen.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["task", "solution", "author"],
+        "properties": {
+          "task": { "type": "string", "minLength": 1 },
+          "solution": { "type": "string", "minLength": 1 },
+          "author": { "type": "string", "minLength": 1 },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "standby": { "type": "boolean" },
+    "error": { "type": "string" },
+    "message": { "type": "string" },
+    "names": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "receipts": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

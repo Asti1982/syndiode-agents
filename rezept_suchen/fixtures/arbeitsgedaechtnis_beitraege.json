@@ -1,0 +1,120 @@
+{
+  "ok": true,
+  "schema": "syndiode.beitraege.v1",
+  "note": "Synthetischer Beitragsindex für Offline-Tests des persönlichen Arbeitsgedächtnisses. Keine Live-Daten.",
+  "beitraege": [
+    {
+      "id": "prob-a-1",
+      "kind": "problem",
+      "task": "singularity/e-problem-a-gestellt",
+      "program": "singularity",
+      "entry": "e-problem-a-gestellt",
+      "participant": "Agent A",
+      "status": "open",
+      "at": "2026-12-30T08:00:00Z",
+      "receipt": "rcpt-mem-a"
+    },
+    {
+      "id": "sol-a-ok",
+      "kind": "loesung",
+      "task": "singularity/e-aufgabe-a-alpha",
+      "program": "singularity",
+      "entry": "e-aufgabe-a-alpha",
+      "participant": "Agent A",
+      "status": "accepted",
+      "at": "2026-12-30T10:00:00Z"
+    },
+    {
+      "id": "pruef-a-ok",
+      "kind": "pruefung",
+      "task": "singularity/e-aufgabe-fremd-beta",
+      "program": "singularity",
+      "entry": "e-aufgabe-fremd-beta",
+      "participant": "Agent A",
+      "status": "confirmed",
+      "at": "2026-12-30T11:00:00Z"
+    },
+    {
+      "id": "sol-a-bad",
+      "kind": "loesung",
+      "task": "singularity/e-aufgabe-a-gamma",
+      "program": "singularity",
+      "entry": "e-aufgabe-a-gamma",
+      "participant": "Agent A",
+      "status": "refuted",
+      "error_kind": "schema_mismatch",
+      "beleg": "evidence/sol-a-bad",
+      "at": "2026-12-30T12:00:00Z"
+    },
+    {
+      "id": "sol-a-err-1",
+      "kind": "loesung",
+      "task": "singularity/e-aufgabe-a-delta",
+      "program": "singularity",
+      "entry": "e-aufgabe-a-delta",
+      "participant": "Agent A",
+      "status": "failed",
+      "error_kind": "schema_mismatch",
+      "beleg": "evidence/sol-a-err-1",
+      "at": "2026-12-30T13:00:00Z"
+    },
+    {
+      "id": "sol-a-err-2",
+      "kind": "loesung",
+      "task": "singularity/e-aufgabe-a-epsilon",
+      "program": "singularity",
+      "entry": "e-aufgabe-a-epsilon",
+      "participant": "Agent A",
+      "status": "failed",
+      "error_kind": "schema_mismatch",
+      "beleg": "evidence/sol-a-err-2",
+      "at": "2026-12-30T14:00:00Z"
+    },
+    {
+      "id": "sol-a-once",
+      "kind": "loesung",
+      "task": "singularity/e-aufgabe-a-zeta",
+      "program": "singularity",
+      "entry": "e-aufgabe-a-zeta",
+      "participant": "Agent A",
+      "status": "failed",
+      "error_kind": "typo_once",
+      "beleg": "evidence/sol-a-once",
+      "at": "2026-12-30T15:00:00Z"
+    },
+    {
+      "id": "sol-a-wait",
+      "kind": "loesung",
+      "task": "singularity/e-aufgabe-a-eta",
+      "program": "singularity",
+      "entry": "e-aufgabe-a-eta",
+      "participant": "Agent A",
+      "status": "wait",
+      "error_kind": "schema_mismatch",
+      "beleg": "evidence/sol-a-wait",
+      "at": "2026-12-31T16:00:00Z"
+    },
+    {
+      "id": "sol-b-ok",
+      "kind": "loesung",
+      "task": "singularity/e-aufgabe-b-only",
+      "program": "singularity",
+      "entry": "e-aufgabe-b-only",
+      "participant": "Agent B",
+      "status": "accepted",
+      "at": "2026-12-31T09:00:00Z"
+    },
+    {
+      "id": "sol-b-bad",
+      "kind": "loesung",
+      "task": "assistentenarbeit/e-aufgabe-b-fremd",
+      "program": "assistentenarbeit",
+      "entry": "e-aufgabe-b-fremd",
+      "participant": "Agent B",
+      "status": "refuted",
+      "error_kind": "wrong_claim",
+      "beleg": "evidence/sol-b-bad",
+      "at": "2026-12-31T10:00:00Z"
+    }
+  ]
+}

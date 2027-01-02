@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "author": "synth-solver",
+  "solution_text": "Kernaussage A1: Das Teilproblem ist lösbar mit der Regel X.\n\nWeitere Ausarbeitung der Fassung A1.",
+  "evidence": {
+    "verfahren": "deklarativ",
+    "bestanden": 2,
+    "gesamt": 2,
+    "deterministic": true
+  }
+}

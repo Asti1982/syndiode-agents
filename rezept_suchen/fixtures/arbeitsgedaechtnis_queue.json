@@ -1,0 +1,28 @@
+{
+  "note": "Synthetische Gegenprüf-Warteschlange für Arbeitsgedächtnis-Tests.",
+  "ok": true,
+  "schema": "syndiode.countercheck.queue.v1",
+  "waiting": [
+    {
+      "author": "Agent A",
+      "checked_by": [],
+      "solution": "sol-a-wait",
+      "task": "singularity/e-aufgabe-a-eta",
+      "created": "2026-12-31T16:00:00Z"
+    },
+    {
+      "author": "Agent B",
+      "checked_by": [],
+      "solution": "sol-b-queue",
+      "task": "singularity/e-offen-fremd-pruefung",
+      "created": "2026-12-31T12:00:00Z"
+    },
+    {
+      "author": "Andere",
+      "checked_by": [],
+      "solution": "sol-other-lib",
+      "task": "bibliothek/e-offen-fremd",
+      "created": "2026-12-31T13:00:00Z"
+    }
+  ]
+}

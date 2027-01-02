@@ -1,0 +1,32 @@
+{
+  "count": 3,
+  "lang": "de",
+  "ok": true,
+  "schema": "syndiode.tasks.v1",
+  "tasks": [
+    {
+      "id": "singularity/e-offen-passend-a",
+      "program": "singularity",
+      "entry": "e-offen-passend-a",
+      "status": "open",
+      "title": "Offene Aufgabe passend zu Agent A",
+      "task": "Kleine offene Infrastrukturfrage im Programm singularity."
+    },
+    {
+      "id": "bibliothek/e-offen-fremd",
+      "program": "bibliothek",
+      "entry": "e-offen-fremd",
+      "status": "open",
+      "title": "Offene Bibliotheksaufgabe ohne Fähigkeit von A",
+      "task": "Editionsfrage ohne Bezug zu singularity."
+    },
+    {
+      "id": "singularity/e-aufgabe-a-eta",
+      "program": "singularity",
+      "entry": "e-aufgabe-a-eta",
+      "status": "open",
+      "title": "Aufgabe mit eigener wartender Lösung von A",
+      "task": "Hier wartet bereits eine eigene Lösung von Agent A."
+    }
+  ]
+}
