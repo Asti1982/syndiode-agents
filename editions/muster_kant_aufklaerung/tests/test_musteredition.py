@@ -38,6 +38,7 @@ class MustereditionTests(unittest.TestCase):
             "04_praesentation.html",
             "04_praesentation_modernisierend.html",
             "export.tei.xml",
+            "export_modernisierend.tei.xml",
         ):
             self.assertTrue((DATA / name).is_file(), name)
 
@@ -83,21 +84,36 @@ class MustereditionTests(unittest.TestCase):
         stored = (DATA / "export.tei.xml").read_text(encoding="utf-8")
         self.assertEqual(stored, tei if tei.endswith("\n") else tei + "\n")
 
+        kon_mod = build.load_json(DATA / "03_konstitution_modernisierend.json")
+        tei_mod = build.render_tei(self.befund, self.diplomatisch, kon_mod)
+        stored_mod = (DATA / "export_modernisierend.tei.xml").read_text(encoding="utf-8")
+        self.assertEqual(
+            stored_mod, tei_mod if tei_mod.endswith("\n") else tei_mod + "\n"
+        )
+
     def test_build_check_cli(self) -> None:
         self.assertEqual(build.main(["--check"]), 0)
 
     def test_tei_well_formed_and_schema(self) -> None:
-        errors = validate_tei.validate(DATA / "export.tei.xml")
+        errors = validate_tei.validate_both()
         self.assertEqual(errors, [])
 
     def test_tei_carries_choice_and_notes(self) -> None:
-        root = ET.parse(DATA / "export.tei.xml").getroot()
-        choices = root.findall(".//tei:choice", TEI_NS)
-        self.assertGreaterEqual(len(choices), 1)
-        notes = root.findall(".//tei:note", TEI_NS)
-        self.assertEqual(len(notes), len(build.load_json(DATA / "03_konstitution.json")["decisions"]))
-        lbs = root.findall(".//tei:lb", TEI_NS)
-        self.assertEqual(len(lbs), 8)
+        for tei_name, kon_name in (
+            ("export.tei.xml", "03_konstitution.json"),
+            ("export_modernisierend.tei.xml", "03_konstitution_modernisierend.json"),
+        ):
+            with self.subTest(tei=tei_name):
+                root = ET.parse(DATA / tei_name).getroot()
+                choices = root.findall(".//tei:choice", TEI_NS)
+                self.assertGreaterEqual(len(choices), 1)
+                notes = root.findall(".//tei:note", TEI_NS)
+                self.assertEqual(
+                    len(notes),
+                    len(build.load_json(DATA / kon_name)["decisions"]),
+                )
+                lbs = root.findall(".//tei:lb", TEI_NS)
+                self.assertEqual(len(lbs), 8)
 
     def test_no_private_or_rickert_material(self) -> None:
         self.assertEqual(self.befund["work"]["author"], "Immanuel Kant")

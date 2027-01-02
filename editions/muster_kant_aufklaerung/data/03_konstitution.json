@@ -12,12 +12,15 @@
       "locus": {
         "page": 35,
         "line": 6,
-        "match": "sapere aude!"
+        "match": "sapere aude!",
+        "source_start": 51,
+        "source_end": 63
       },
       "before": "sapere aude!",
       "after": "Sapere aude!",
       "rule": "capitalize_latin_sententia",
-      "rationale": "Lateinische Sentenzen werden in der Lesefassung am Satzanfang der Sentenz kapitalisiert, ohne den übrigen Wortlaut zu modernisieren."
+      "rationale": "Lateinische Sentenzen werden in der Lesefassung am Satzanfang der Sentenz kapitalisiert, ohne den übrigen Wortlaut zu modernisieren.",
+      "tei_target": "d-capitalize_latin_sententia-01"
     }
   ],
   "lines": [
@@ -49,7 +52,25 @@
     {
       "n": 6,
       "page": 35,
-      "text": "sich seiner ohne Leitung eines andern zu bedienen. Sapere aude! habe"
+      "text": "sich seiner ohne Leitung eines andern zu bedienen. Sapere aude! habe",
+      "highlights": [
+        {
+          "start": 51,
+          "end": 63,
+          "rend": "italic"
+        }
+      ],
+      "tei_segments": [
+        {
+          "source_start": 51,
+          "source_end": 63,
+          "text": "Sapere aude!",
+          "decisions": [
+            "d-capitalize_latin_sententia-01"
+          ],
+          "tei_target": "d-capitalize_latin_sententia-01"
+        }
+      ]
     },
     {
       "n": 7,

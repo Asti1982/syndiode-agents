@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import argparse
+import unicodedata
 import json
 from pathlib import Path
 from typing import Any
@@ -30,6 +31,48 @@ def diplomatic_plain(diplomatisch: dict[str, Any]) -> str:
     return "\n".join(line["text"] for line in diplomatisch["lines"])
 
 
+def _word_char(char: str) -> bool:
+    return char.isalnum() or char == "_" or unicodedata.category(char).startswith("M")
+
+
+def _token_boundary(text: str, start: int, end: int) -> bool:
+    if _word_char(text[start]) and start > 0 and _word_char(text[start - 1]):
+        return False
+    if _word_char(text[end - 1]) and end < len(text) and _word_char(text[end]):
+        return False
+    return True
+
+
+def _highlight_map(line: dict[str, Any]) -> list[str | None]:
+    text = line["text"]
+    marks: list[str | None] = [None] * len(text)
+    previous_end = 0
+    for h in line.get("highlights", []):
+        start, end = h["start"], h["end"]
+        if (
+            not isinstance(start, int)
+            or not isinstance(end, int)
+            or not 0 <= start < end <= len(text)
+            or start < previous_end
+        ):
+            raise ValueError(f"Ungültige Hervorhebung in Zeile {line['n']}")
+        if h.get("rend") != "italic":
+            raise ValueError(f"Unbekannte Hervorhebung: {h.get('rend')}")
+        for i in range(start, end):
+            marks[i] = "italic"
+        previous_end = end
+    return marks
+
+
+def _marked(text: str, rend: str | None, fmt: str) -> str:
+    value = escape(text)
+    if not text or rend is None:
+        return value
+    if fmt == "html":
+        return f"<i>{value}</i>"
+    return f'<hi rend="italic">{value}</hi>'
+
+
 def apply_ruleset(
     diplomatisch: dict[str, Any],
     ruleset: dict[str, Any],
@@ -43,40 +86,142 @@ def apply_ruleset(
     decision_n = 0
 
     for line in diplomatisch["lines"]:
-        text = line["text"]
+        original = line["text"]
+        marks = _highlight_map(line)
+        # Jede Einheit behält ihren Bezug zur diplomatischen Umschrift.
+        units: list[dict[str, Any]] = [
+            {
+                "start": i,
+                "end": i + 1,
+                "text": char,
+                "rend": marks[i],
+                "decisions": [],
+            }
+            for i, char in enumerate(original)
+        ]
         for rule in ruleset["rules"]:
             match = rule["match"]
             replacement = rule["replacement"]
-            if match not in text:
+            if not match:
+                raise ValueError(f"Leere Suchzeichenfolge in Regel {rule['id']}")
+            scope = rule.get("scope", "literal")
+            if scope not in ("token", "literal"):
+                raise ValueError(f"Unbekannter Geltungsbereich: {scope}")
+            text = "".join(u["text"] for u in units)
+            matches: list[tuple[int, int]] = []
+            pos = 0
+            while True:
+                found = text.find(match, pos)
+                if found < 0:
+                    break
+                end = found + len(match)
+                if scope == "token" and not _token_boundary(text, found, end):
+                    pos = found + 1
+                    continue
+                matches.append((found, end))
+                pos = end
+            if not matches:
                 continue
             if rule.get("action") != "replace":
                 raise ValueError(f"Unbekannte Aktion: {rule.get('action')}")
-            count = text.count(match)
-            for _ in range(count):
+            if not replacement:
+                raise ValueError(
+                    f"Leere Ersetzung in Regel {rule['id']} wird nicht unterstützt."
+                )
+
+            offsets = {0: 0}
+            cursor = 0
+            for i, unit in enumerate(units):
+                cursor += len(unit["text"])
+                offsets[cursor] = i + 1
+
+            result: list[dict[str, Any]] = []
+            previous = 0
+            for start, end in matches:
+                if start not in offsets or end not in offsets:
+                    raise ValueError(
+                        f"Regel {rule['id']} überschneidet teilweise eine frühere "
+                        f"Änderung in Zeile {line['n']}. Regeln trennen oder zusammenfassen."
+                    )
+                first, last = offsets[start], offsets[end]
+                selected = units[first:last]
+                rends = {u["rend"] for u in selected}
+                if len(rends) != 1:
+                    raise ValueError(
+                        f"Regel {rule['id']} überschreitet eine Hervorhebungsgrenze "
+                        f"in Zeile {line['n']}."
+                    )
                 decision_n += 1
-                decision_id = f"d-{rule['id']}-{decision_n:02d}"
-                decisions.append(
+                prior = [d for u in selected for d in u["decisions"]]
+                tei_target = prior[0]["tei_target"] if prior else f"d-{rule['id']}-{decision_n:02d}"
+                decision = {
+                    "id": f"d-{rule['id']}-{decision_n:02d}",
+                    "locus": {
+                        "page": line["page"],
+                        "line": line["n"],
+                        "match": match,
+                        "source_start": selected[0]["start"],
+                        "source_end": selected[-1]["end"],
+                    },
+                    "before": match,
+                    "after": replacement,
+                    "rule": rule["id"],
+                    "rationale": rule["rationale_template"],
+                    "tei_target": tei_target,
+                }
+                for old in prior:
+                    old["tei_target"] = tei_target
+                decisions.append(decision)
+                result.extend(units[previous:first])
+                result.append(
                     {
-                        "id": decision_id,
-                        "locus": {
-                            "page": line["page"],
-                            "line": line["n"],
-                            "match": match,
-                        },
-                        "before": match,
-                        "after": replacement,
-                        "rule": rule["id"],
-                        "rationale": rule["rationale_template"],
+                        "start": selected[0]["start"],
+                        "end": selected[-1]["end"],
+                        "text": replacement,
+                        "rend": selected[0]["rend"],
+                        "decisions": prior + [decision],
                     }
                 )
-            text = text.replace(match, replacement)
-        out_lines.append(
-            {
-                "n": line["n"],
-                "page": line["page"],
-                "text": text,
-            }
-        )
+                previous = last
+            result.extend(units[previous:])
+            units = result
+
+        out_line: dict[str, Any] = {
+            "n": line["n"],
+            "page": line["page"],
+            "text": "".join(u["text"] for u in units),
+        }
+        if "highlights" in line:
+            highlights: list[dict[str, Any]] = []
+            cursor = 0
+            for u in units:
+                end = cursor + len(u["text"])
+                if u["rend"]:
+                    if (
+                        highlights
+                        and highlights[-1]["end"] == cursor
+                        and highlights[-1]["rend"] == u["rend"]
+                    ):
+                        highlights[-1]["end"] = end
+                    else:
+                        highlights.append(
+                            {"start": cursor, "end": end, "rend": u["rend"]}
+                        )
+                cursor = end
+            out_line["highlights"] = highlights
+        if any(u["decisions"] for u in units):
+            out_line["tei_segments"] = [
+                {
+                    "source_start": u["start"],
+                    "source_end": u["end"],
+                    "text": u["text"],
+                    "decisions": [d["id"] for d in u["decisions"]],
+                    "tei_target": u["decisions"][0]["tei_target"],
+                }
+                for u in units
+                if u["decisions"]
+            ]
+        out_lines.append(out_line)
 
     return {
         "$comment": (
@@ -119,10 +264,20 @@ def render_presentation(
     if not decisions_html:
         decisions_html = "<li>Keine Abweichungen von der Umschrift.</li>"
 
-    lines_html = "\n".join(
-        f'<span class="lb" data-n="{line["n"]}">{escape(line["text"])}</span><br>'
-        for line in konstitution["lines"]
-    )
+    rendered_lines = []
+    for line in konstitution["lines"]:
+        text = line["text"]
+        parts = []
+        cursor = 0
+        for h in line.get("highlights", []):
+            parts.append(escape(text[cursor:h["start"]]))
+            parts.append(_marked(text[h["start"]:h["end"]], h["rend"], "html"))
+            cursor = h["end"]
+        parts.append(escape(text[cursor:]))
+        rendered_lines.append(
+            f'<span class="lb" data-n="{line["n"]}">{"".join(parts)}</span><br>'
+        )
+    lines_html = "\n".join(rendered_lines)
     cite = escape(befund["reference_edition"]["citation"])
     title = escape(befund["title"])
     ruleset = escape(konstitution["ruleset_title"])
@@ -157,49 +312,76 @@ def render_presentation(
 """
 
 
-def _choice_xml(before: str, after: str, decision_id: str) -> str:
-    if before == after:
-        return escape(after)
-    return (
-        f'<choice xml:id="{escape(decision_id)}">'
-        f"<orig>{escape(before)}</orig>"
-        f"<reg>{escape(after)}</reg>"
-        f"</choice>"
-    )
-
-
 def render_tei(
     befund: dict[str, Any],
     diplomatisch: dict[str, Any],
     konstitution: dict[str, Any],
 ) -> str:
     """TEI-P5: diplomatische und konstituierte Lesart über choice/orig/reg."""
-    decisions_by_line: dict[int, list[dict[str, Any]]] = {}
-    for decision in konstitution["decisions"]:
-        decisions_by_line.setdefault(decision["locus"]["line"], []).append(decision)
-
+    decision_lookup = {d["id"]: d for d in konstitution["decisions"]}
+    emitted: set[str] = set()
     body_parts: list[str] = []
     for dip_line, kon_line in zip(diplomatisch["lines"], konstitution["lines"], strict=True):
         n = dip_line["n"]
         text = dip_line["text"]
-        line_decisions = decisions_by_line.get(n, [])
-        # Längere Matches zuerst, damit Teilstrings nicht vorgezogen werden.
-        line_decisions = sorted(line_decisions, key=lambda d: len(d["before"]), reverse=True)
-        rendered = escape(text)
-        for decision in line_decisions:
-            needle = escape(decision["before"])
-            replacement = _choice_xml(decision["before"], decision["after"], decision["id"])
-            if needle not in rendered:
-                raise ValueError(
-                    f"Entscheidung {decision['id']} nicht in Zeile {n} gefunden"
-                )
-            rendered = rendered.replace(needle, replacement, 1)
-        body_parts.append(f'          <lb n="{n}"/>{rendered}')
+        marks = _highlight_map(dip_line)
+        segments = kon_line.get("tei_segments", [])
+
+        def plain(start: int, end: int) -> str:
+            parts = []
+            cursor = start
+            while cursor < end:
+                stop = cursor + 1
+                while stop < end and marks[stop] == marks[cursor]:
+                    stop += 1
+                parts.append(_marked(text[cursor:stop], marks[cursor], "tei"))
+                cursor = stop
+            return "".join(parts)
+
+        parts = []
+        reconstructed = []
+        cursor = 0
+        for seg in segments:
+            start, end = seg["source_start"], seg["source_end"]
+            if not cursor <= start < end <= len(text):
+                raise ValueError(f"Ungültiger TEI-Abschnitt in Zeile {n}")
+            parts.append(plain(cursor, start))
+            reconstructed.append(text[cursor:start])
+            target = seg["tei_target"]
+            if target in emitted:
+                raise ValueError(f"Doppelte TEI-Kennung: {target}")
+            emitted.add(target)
+            for did in seg["decisions"]:
+                decision = decision_lookup[did]
+                if decision["locus"]["line"] != n or decision["tei_target"] != target:
+                    raise ValueError(f"Widersprüchliche TEI-Entscheidung: {did}")
+            parts.append(
+                f'<choice xml:id="{escape(target)}">'
+                f"<orig>{plain(start, end)}</orig>"
+                f"<reg>{_marked(seg['text'], marks[start], 'tei')}</reg>"
+                "</choice>"
+            )
+            reconstructed.append(seg["text"])
+            cursor = end
+        parts.append(plain(cursor, len(text)))
+        reconstructed.append(text[cursor:])
+        if "".join(reconstructed) != kon_line["text"]:
+            raise ValueError(f"TEI stimmt nicht mit dem Lesetext überein: Zeile {n}")
+        body_parts.append(f'          <lb n="{n}"/>{"".join(parts)}')
+
+    exported = [
+        did
+        for line in konstitution["lines"]
+        for seg in line.get("tei_segments", [])
+        for did in seg["decisions"]
+    ]
+    if sorted(exported) != sorted(decision_lookup):
+        raise ValueError("TEI enthält nicht alle editorischen Entscheidungen.")
 
     notes = "\n".join(
         (
             f'          <note type="editorial" xml:id="note-{escape(d["id"])}" '
-            f'target="#{escape(d["id"])}" resp="#ruleset-{escape(konstitution["ruleset_id"])}">'
+            f'target="#{escape(d["tei_target"])}" resp="#ruleset-{escape(konstitution["ruleset_id"])}">'
             f'{escape(d["rationale"])} Regel: {escape(d["rule"])}.'
             f"</note>"
         )
@@ -272,6 +454,7 @@ def build_all(*, write: bool = True) -> dict[str, Any]:
     html_kons = render_presentation(befund, kon_kons, variant_label="konservativ")
     html_mod = render_presentation(befund, kon_mod, variant_label="modernisierend")
     tei = render_tei(befund, diplomatisch, kon_kons)
+    tei_mod = render_tei(befund, diplomatisch, kon_mod)
 
     artifacts = {
         "03_konstitution.json": kon_kons,
@@ -279,6 +462,7 @@ def build_all(*, write: bool = True) -> dict[str, Any]:
         "04_praesentation.html": html_kons,
         "04_praesentation_modernisierend.html": html_mod,
         "export.tei.xml": tei,
+        "export_modernisierend.tei.xml": tei_mod,
     }
 
     if write:

@@ -40,12 +40,12 @@ Mindestens öffentlich ausliefern:
 | `data/export.tei.xml` | TEI-Export |
 | `README.md` | Kurzbeschreibung für Menschen und Agenten |
 
-Optional, aber empfohlen: `regeln/`, `03_konstitution_modernisierend.json`, `04_praesentation_modernisierend.html`, `build.py`, `validate_tei.py`, Tests, Schema/Tools.
+Optional, aber empfohlen: `data/export_modernisierend.tei.xml` (modernisierende TEI), `regeln/`, `03_konstitution_modernisierend.json`, `04_praesentation_modernisierend.html`, `build.py`, `validate_tei.py`, Tests, Schema/Tools.
 
 ## 2. Abhängigkeiten
 
 - **Laufzeit Website:** keine Python-Abhängigkeit nötig, wenn die fertigen `data/*`-Artefakte statisch ausgeliefert werden.
-- **Build/CI dieses Pakets:** Python ≥ 3.10 (nur Standardbibliothek), Java ≥ 11 für `tools/jing.jar`.
+- **Build/CI dieses Pakets:** Python ≥ 3.10 (nur Standardbibliothek), Java ≥ 11 für `tools/jing.jar`. Optional und kostenlos: `lxml` als RelaxNG-Fallback, falls Java/jing fehlen.
 - **Offline-Schema:** `schema/tei_all.rng` (TEI P5, aus dem TEIC/TEI-GettingStarted-Sample, SHA-256 siehe `schema/PROVENANCE.md`).
 - **Kein Netz** für die Tests nötig. Keine bezahlten APIs. Keine Geheimnisse.
 
@@ -55,7 +55,7 @@ Im Paketordner:
 
 ```bash
 python3 build.py --check
-python3 validate_tei.py
+python3 validate_tei.py --both
 python3 -m unittest discover -s tests -p 'test_*.py'
 ```
 

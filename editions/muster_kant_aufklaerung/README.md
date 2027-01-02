@@ -35,7 +35,7 @@ Zusätzlich: `regeln/konservativ.json` (Standard) und `regeln/modernisierend.jso
 cd editions/muster_kant_aufklaerung
 python3 build.py              # Schichten 3–4 und TEI neu erzeugen
 python3 build.py --check      # Reproduzierbarkeit prüfen
-python3 validate_tei.py       # Wohlgeformtheit + tei_all (jing)
+python3 validate_tei.py --both  # Wohlgeformtheit + tei_all (jing, optional lxml)
 python3 -m unittest discover -s tests -p 'test_*.py'
 ```
 
@@ -50,3 +50,19 @@ Voraussetzungen: Python ≥ 3.10, Java für die jing-RNG-Prüfung. Schema und ji
 ## Einbau
 
 Siehe [EINBAU.md](EINBAU.md).
+
+## Hervorhebungen und weitere Richtlinien
+
+`data/02_diplomatisch.json` hält die Kursivierung von „sapere aude!“ in Zeile 6 fest.
+`highlights` enthält `start` und `end` als Unicode-Zeichenpositionen innerhalb der Zeile:
+Beginn bei 0, Ende ausgeschlossen. Beide Lesefassungen und beide TEI-Exporte erhalten
+die Kursivierung. `data/export.tei.xml` verwendet die konservative Richtlinie,
+`data/export_modernisierend.tei.xml` die modernisierende.
+
+Regeln mit `"scope": "token"` ändern nur vollständige Wörter oder Wortfolgen.
+`"scope": "literal"` erlaubt ausdrücklich Ersetzungen innerhalb von Wörtern.
+Entscheidungen verweisen mit `source_start` und `source_end` auf die ursprüngliche Zeile.
+Aufeinanderfolgende Änderungen derselben Stelle werden in einer TEI-Auswahl zusammengeführt;
+alle zugehörigen Begründungen verweisen darauf. Überschneidet eine Regel eine frühere
+Änderung oder eine Hervorhebungsgrenze nur teilweise, bricht der Build mit einer Meldung ab.
+Leere Ersetzungen werden nicht unterstützt.

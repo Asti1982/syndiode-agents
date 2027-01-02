@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Sebastian Höger, Syndiode
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unittests (offline)
+        run: python3 -m unittest discover -s . -p "test_*.py"
+      - name: Musteredition build check
+        run: python3 editions/muster_kant_aufklaerung/build.py --check
+      - name: TEI beider Richtlinien
+        run: python3 editions/muster_kant_aufklaerung/validate_tei.py --both

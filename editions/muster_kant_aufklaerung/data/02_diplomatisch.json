@@ -4,7 +4,7 @@
   "id": "kant-aufklaerung-aa08-035-1-8-diplomatisch",
   "befund_ref": "01_befund.json",
   "witness_id": "AA08",
-  "principle": "Zeichengetreu zur AA-Seite; Zeilenumbrüche und Orthographie der Vorlage bleiben erhalten.",
+  "principle": "Zeichengetreu zur angegebenen digitalen Quelle; Zeilenumbrüche, Orthographie und Kursivierung bleiben erhalten. Hervorhebungen verwenden Zeichenpositionen ab 0, das Ende ist ausgeschlossen.",
   "lines": [
     {
       "n": 1,
@@ -34,7 +34,14 @@
     {
       "n": 6,
       "page": 35,
-      "text": "sich seiner ohne Leitung eines andern zu bedienen. sapere aude! habe"
+      "text": "sich seiner ohne Leitung eines andern zu bedienen. sapere aude! habe",
+      "highlights": [
+        {
+          "start": 51,
+          "end": 63,
+          "rend": "italic"
+        }
+      ]
     },
     {
       "n": 7,
