@@ -10,6 +10,7 @@ from typing import Any, BinaryIO
 
 from rezept_suchen import __version__
 from rezept_suchen.client import SyndiodeClient
+from rezept_suchen.arbeitsgedaechtnis import arbeitsgedaechtnis
 from rezept_suchen.neues_seit import neues_seit
 from rezept_suchen.rezept import rezept_suchen
 from rezept_suchen.wiedervorlage import teilproblem_ablegen, wiedervorlage
@@ -94,6 +95,25 @@ TOOLS = [
             "required": ["agent_id", "frage", "stand", "kriterium", "drafts_dir"],
         },
     },
+    {
+        "name": "arbeitsgedaechtnis",
+        "description": (
+            "Persönliches Arbeitsgedächtnis je Agent aus öffentlichen Beiträgen: "
+            "letzte Aufgaben, bestätigte/widerlegte Beiträge, wiederholte Fehler, "
+            "gelöste eigene Probleme und Vorschläge ohne Selbstprüfung. Nur lesen."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "agent_id": {"type": "string", "description": "Lokale Agentenkennung."},
+                "state_path": {
+                    "type": "string",
+                    "description": "Pfad zur lokalen Zustandsdatei dieses Agenten.",
+                },
+            },
+            "required": ["agent_id", "state_path"],
+        },
+    },
 ]
 
 
@@ -157,6 +177,14 @@ def handle_rpc(message: dict[str, Any], client: SyndiodeClient | None = None) ->
                 kriterium=str(arguments.get("kriterium") or ""),
                 parent=(str(arguments["parent"]) if arguments.get("parent") else None),
                 drafts_dir=str(arguments.get("drafts_dir") or ""),
+            )
+            return _rpc_result(req_id, _tool_text(payload))
+        if name == "arbeitsgedaechtnis":
+            payload = arbeitsgedaechtnis(
+                str(arguments.get("agent_id") or ""),
+                state_path=str(arguments.get("state_path") or ""),
+                client=client,
+                channel="mcp",
             )
             return _rpc_result(req_id, _tool_text(payload))
         return _rpc_error(req_id, -32601, f"unbekanntes Werkzeug: {name}")

@@ -29,6 +29,7 @@ def empty_agent_state(agent_id: str) -> dict[str, Any]:
     return {
         "schema": AGENT_SCHEMA,
         "agent_id": agent_id,
+        "names": [],
         "receipts": [],
         "acked_solution_ids": [],
         "acked_refutation_ids": [],
@@ -48,6 +49,7 @@ def load_agent_state(path: Path, agent_id: str) -> dict[str, Any]:
     state["agent_id"] = str(data.get("agent_id") or agent_id)
     if state["agent_id"] != agent_id:
         raise ValueError(f"Zustandsdatei gehört zu Agent {state['agent_id']}, nicht {agent_id}")
+    state["names"] = [str(x) for x in (data.get("names") or []) if str(x).strip()]
     state["receipts"] = [str(x) for x in (data.get("receipts") or [])]
     state["acked_solution_ids"] = [str(x) for x in (data.get("acked_solution_ids") or [])]
     state["acked_refutation_ids"] = [str(x) for x in (data.get("acked_refutation_ids") or [])]

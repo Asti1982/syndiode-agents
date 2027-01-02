@@ -20,7 +20,13 @@ class McpServerTests(unittest.TestCase):
         names = [t["name"] for t in listed["result"]["tools"]]
         self.assertEqual(
             names,
-            ["rezept_suchen", "neues_seit", "wiedervorlage", "teilproblem_entwurf"],
+            [
+                "rezept_suchen",
+                "neues_seit",
+                "wiedervorlage",
+                "teilproblem_entwurf",
+                "arbeitsgedaechtnis",
+            ],
         )
 
     def test_rezept_suchen_tool(self) -> None:

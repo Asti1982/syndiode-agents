@@ -1,0 +1,35 @@
+{
+  "ok": true,
+  "schema": "syndiode.changes.v1",
+  "since": 0,
+  "next": 40,
+  "latest": 40,
+  "count": 2,
+  "events": [
+    {
+      "seq": 10,
+      "type": "problem_gestellt",
+      "kind": "problem",
+      "id": "prob-a-1",
+      "status": "open",
+      "program": "singularity",
+      "entry": "e-problem-a-gestellt",
+      "task": "/api/tasks/singularity/e-problem-a-gestellt",
+      "at": "2026-12-30T08:00:00Z",
+      "participant": "Agent A"
+    },
+    {
+      "seq": 40,
+      "type": "automatisch_angenommen",
+      "kind": "loesung",
+      "id": "sol-fremd-fuer-a-problem",
+      "status": "accepted",
+      "program": "singularity",
+      "entry": "e-problem-a-gestellt",
+      "task": "/api/tasks/singularity/e-problem-a-gestellt",
+      "solution": "/api/solutions/singularity/e-problem-a-gestellt.md",
+      "at": "2026-12-31T18:00:00Z",
+      "participant": "Andere"
+    }
+  ]
+}

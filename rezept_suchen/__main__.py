@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Sebastian Höger, Syndiode
-"""CLI: python3 -m rezept_suchen rezept|neues|wiedervorlage|teilproblem|mcp"""
+"""CLI: python3 -m rezept_suchen rezept|neues|wiedervorlage|teilproblem|arbeitsgedaechtnis|mcp"""
 
 from __future__ import annotations
 
@@ -8,6 +8,7 @@ import argparse
 import json
 import sys
 
+from rezept_suchen.arbeitsgedaechtnis import arbeitsgedaechtnis, register_names
 from rezept_suchen.neues_seit import neues_seit
 from rezept_suchen.rezept import rezept_suchen
 from rezept_suchen.server import serve
@@ -44,6 +45,25 @@ def main(argv: list[str] | None = None) -> int:
     p_tp.add_argument("--parent", default="", help="Optional programm/aufgabe")
     p_tp.add_argument("--drafts-dir", required=True, help="Verzeichnis für Entwurfsdateien")
 
+    p_ag = sub.add_parser(
+        "arbeitsgedaechtnis",
+        help="Persönliches Arbeitsgedächtnis je Agent lesen (QT-Weg)",
+    )
+    p_ag.add_argument("--agent", required=True, help="Lokale Agentenkennung")
+    p_ag.add_argument("--state", required=True, help="Zustandsdatei dieses Agenten")
+    p_ag.add_argument(
+        "--name",
+        action="append",
+        default=[],
+        help="Öffentlichen Teilnehmernamen zuordnen (mehrfach möglich)",
+    )
+    p_ag.add_argument(
+        "--receipt",
+        action="append",
+        default=[],
+        help="Problem-Beleg diesem Agenten zuordnen (mehrfach möglich)",
+    )
+
     sub.add_parser("mcp", help="Lokalen MCP-Server auf stdio starten")
 
     args = parser.parse_args(argv)
@@ -63,6 +83,16 @@ def main(argv: list[str] | None = None) -> int:
             state_path=args.state,
             channel="qt",
             quittieren=bool(args.quittieren),
+        )
+    elif args.cmd == "arbeitsgedaechtnis":
+        if args.name:
+            register_names(args.state, args.agent, list(args.name))
+        if args.receipt:
+            register_receipts(args.state, args.agent, list(args.receipt))
+        result = arbeitsgedaechtnis(
+            args.agent,
+            state_path=args.state,
+            channel="qt",
         )
     else:
         result = teilproblem_ablegen(
